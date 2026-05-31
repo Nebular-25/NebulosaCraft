@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "arcane_stairs",
+  "key": {
+    "#": "survival-mod:arcane_planks"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "survival-mod:arcane_stairs"
+  }
+}

@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "survival-mod",
+	"version": "${version}",
+	"name": "Survival Mod",
+	"description": "Survival not survival enough? Don't worry :>",
+	"authors": [
+		"Nebular"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/survival-mod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.nebular.survivalmod.SurvivalMod"
+		],
+		"fabric-datagen": [
+			"net.nebular.survivalmod.SurvivalModDataGenerator"
+		],
+        "client": [
+          "net.nebular.survivalmod.SurvivalModClient"
+        ]
+	},
+	"mixins": [
+		"survival-mod.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

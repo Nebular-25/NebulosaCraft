@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "survival-mod:block/magic_scroll_table"
+    }
+  }
+}

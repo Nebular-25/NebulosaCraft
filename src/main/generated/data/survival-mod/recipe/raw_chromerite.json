@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "survival-mod:raw_chromerite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "survival-mod:raw_chromerite"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "item.survival-mod.chromerite_ingot": "Chromerite Ingot",
+  "item.survival-mod.raw_chromerite": "Raw Chromerite",
+
+  "item.survival-mod.lightning_ring": "Lightning Ring",
+  "item.survival-mod.end_ring": "Ender Ring",
+  "item.survival-mod.fire_ring": "Fire Ring",
+  "item.survival-mod.ice_ring": "Ice Ring",
+  "item.survival-mod.earth_ring": "Stone Ring",
+  "item.survival-mod.magic_scroll": "Magic Scroll",
+
+  "item.survival-mod.star_berry": "Star Berry",
+  "item.survival-mod.star_berry_seeds": "Star Berry Seeds",
+  "item.survival-mod.glow_leaf": "Glow Leaf",
+
+  "block.survival-mod.chromerite_ore": "Chromerite Ore",
+  "block.survival-mod.chromerite_deepslate_ore": "Deepslate Chromerite Ore",
+  "block.survival-mod.chromerite_block": "Chromerite Block",
+  "block.survival-mod.raw_chromerite_block": "Raw Chromerite Block",
+  "block.survival-mod.chromerite_tiles": "Chromerite Tiles",
+  "block.survival-mod.chromerite_pillar": "Chromerite Pillar",
+  "block.survival-mod.magic_scroll_table": "Magic Scroll Table",
+
+  "block.survival-mod.arcane_log": "Arcane Log",
+  "block.survival-mod.arcane_wood": "Arcane Wood",
+  "block.survival-mod.stripped_arcane_log": "Stripped Arcane Log",
+  "block.survival-mod.stripped_arcane_wood": "Stripped Arcane Wood",
+  "block.survival-mod.arcane_planks": "Arcane Planks",
+  "block.survival-mod.arcane_stairs": "Arcane Stairs",
+  "block.survival-mod.arcane_slab": "Arcane Slab",
+
+  "block.survival-mod.star_berry_bush": "Star Berry Bush",
+
+  "creativemodetab.survival-mod.chromerite_items": "Chromerite Items",
+  "creativemodetab.survival-mod.chromerite_foods": "Chromerite Foods",
+  "creativemodetab.survival-mod.chromerite_rings": "Chromerite Rings",
+  "creativemodetab.survival-mod.chromerite_blocks": "Chromerite Blocks",
+
+  "itemTooltip.survival-mod.earth_staff": "§eRight Click§r blocks to change them into other blocks.",
+  "itemTooltip.survival-mod.end_staff": "§eRight Click§r to shoot a dragon fireball.",
+  "itemTooltip.survival-mod.end_staff_2": "§eShift§r + §eRight Click§r to throw an Enderpearl.",
+  "itemTooltip.survival-mod.fire_staff": "§eRight Click§r to shoot a fireball.",
+  "itemTooltip.survival-mod.fire_staff_2": "§eLeft Click§r a mob to set it on fire.",
+  "itemTooltip.survival-mod.ice_staff": "§eRight Click§r to make walls around you.",
+  "itemTooltip.survival-mod.ice_staff_2": "§eLeft Click§r a mob to make it freeze.",
+  "itemTooltip.survival-mod.lightning_staff": "§eRight Click§r blocks to summon a lightning bolt",
+  "itemTooltip.survival-mod.lightning_staff_2": "§eShift§r + §eRight Click§r blocks to summon a line of lightning bolts",
+
+  "itemTooltip.survival_mod.magic_scroll.spell": "§8Spell:§r %1$s",
+  "itemTooltip.survival_mod.magic_scroll.mana_cost": "§8Mana Cost:§r §e%1$s§r",
+  "itemTooltip.survival_mod.magic_scroll.shift_for_more": "Press [Shift] for more Information"
+
+}

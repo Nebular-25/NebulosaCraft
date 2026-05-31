@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "survival-mod:block/arcane_slab"
+    },
+    "type=double": {
+      "model": "survival-mod:block/arcane_planks"
+    },
+    "type=top": {
+      "model": "survival-mod:block/arcane_slab_top"
+    }
+  }
+}

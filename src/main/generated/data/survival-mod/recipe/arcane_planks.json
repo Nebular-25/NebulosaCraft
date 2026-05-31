@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#survival-mod:arcane_plank_craftable"
+  ],
+  "result": {
+    "count": 4,
+    "id": "survival-mod:arcane_planks"
+  }
+}

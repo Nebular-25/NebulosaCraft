@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "survival-mod:block/magic_scroll_table_bottom",
+    "east": "survival-mod:block/magic_scroll_table_side",
+    "north": "survival-mod:block/magic_scroll_table_front",
+    "particle": "survival-mod:block/magic_scroll_table_front",
+    "south": "survival-mod:block/magic_scroll_table_front",
+    "up": "survival-mod:block/magic_scroll_table_top",
+    "west": "survival-mod:block/magic_scroll_table_side"
+  }
+}

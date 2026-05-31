@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_chromerite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "survival-mod:raw_chromerite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "survival-mod:chromerite_ingot_from_blasting_raw_chromerite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_chromerite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "survival-mod:chromerite_ingot_from_blasting_raw_chromerite"
+    ]
+  }
+}
