@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "survival-mod:block/arcane_log_top",
-    "side": "survival-mod:block/arcane_log"
-  }
-}

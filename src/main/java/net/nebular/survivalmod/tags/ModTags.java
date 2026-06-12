@@ -17,6 +17,9 @@ public class ModTags {
 
     public static class Items{
 public static TagKey<Item> ARCANE_PLANK_CRAFTABLE = create("arcane_plank_craftable");
+public static TagKey<Item> INK_BOTTLES = create("scroll_ink");
+public static TagKey<Item> SHEETS = create("sheets");
+public static TagKey<Item> INDUSTRIAL_ITEMS = create("industrial_items");
         private static TagKey<Item> create(String name){
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name));
         }

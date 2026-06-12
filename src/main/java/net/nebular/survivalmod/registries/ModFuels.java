@@ -9,9 +9,6 @@ public class ModFuels {
         FuelValueEvents.BUILD.register((builder, context) -> {
             builder.add(ModItems.GLOW_LEAF, 100);
         });
-        FuelValueEvents.BUILD.register((builder, context) -> {
-            builder.add(ItemTags.ACACIA_LOGS, 1200);
-        });
 
     }
 }

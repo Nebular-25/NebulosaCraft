@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "survival-mod:block/arcane_planks",
-    "side": "survival-mod:block/arcane_planks",
-    "top": "survival-mod:block/arcane_planks"
-  }
-}

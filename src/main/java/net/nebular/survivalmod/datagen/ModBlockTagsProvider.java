@@ -25,6 +25,12 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.CHROMERITE_BRICKS)
                 .add(ModBlocks.CHROMERITE_PILLAR);
 
+        valueLookupBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.QUICKSAND);
+
+        valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.IRON_COPPER_CASING);
+
         valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.CHROMERITE_ORE)
                 .add(ModBlocks.CHROMERITE_DEEPSLATE_ORE)
@@ -39,15 +45,28 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.ARCANE_WOOD)
                 .add(ModBlocks.STRIPPED_ARCANE_LOG)
                 .add(ModBlocks.STRIPPED_ARCANE_WOOD);
-
         valueLookupBuilder(BlockTags.PLANKS)
-                .add(ModBlocks.ARCANE_PLANKS)
-                .add(ModBlocks.MAGIC_SCROLL_TABLE);
-
+                .add(ModBlocks.ARCANE_PLANKS);
         valueLookupBuilder(BlockTags.WOODEN_STAIRS)
                 .add(ModBlocks.ARCANE_STAIRS);
-
         valueLookupBuilder(BlockTags.WOODEN_SLABS)
                 .add(ModBlocks.ARCANE_SLAB);
+        valueLookupBuilder(BlockTags.WOODEN_BUTTONS)
+                .add(ModBlocks.ARCANE_BUTTON);
+        valueLookupBuilder(BlockTags.WOODEN_PRESSURE_PLATES)
+                .add(ModBlocks.ARCANE_PRESSURE_PLATE);
+        valueLookupBuilder(BlockTags.WOODEN_FENCES)
+                .add(ModBlocks.ARCANE_FENCE);
+        valueLookupBuilder(BlockTags.FENCE_GATES)
+                .add(ModBlocks.ARCANE_FENCE_GATE);
+        valueLookupBuilder(BlockTags.WOODEN_DOORS)
+                .add(ModBlocks.ARCANE_DOOR);
+        valueLookupBuilder(BlockTags.WOODEN_TRAPDOORS)
+                .add(ModBlocks.ARCANE_TRAPDOOR);
+
+        valueLookupBuilder(BlockTags.ICE_SPIKE_REPLACEABLE)
+                .add(ModBlocks.SUSPICIOUS_ICE);
+        valueLookupBuilder(BlockTags.LEAVES)
+                .add(ModBlocks.ARCANE_LEAVES);
     }
 }

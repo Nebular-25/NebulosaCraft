@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "survival-mod:block/chromerite_pillar_top",
-    "side": "survival-mod:block/chromerite_pillar"
-  }
-}

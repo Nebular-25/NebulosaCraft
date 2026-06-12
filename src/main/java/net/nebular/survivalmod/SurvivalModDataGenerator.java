@@ -14,6 +14,7 @@ public class SurvivalModDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModItemTagsProvider::new);
         pack.addProvider(ModBlockLootTableProvider::new);
         pack.addProvider(ModRecipeProvider::new);
+        pack.addProvider(ModAdvancementProvider::new);
 
     }
 }

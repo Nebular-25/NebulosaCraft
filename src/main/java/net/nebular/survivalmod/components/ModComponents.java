@@ -13,12 +13,17 @@ public class ModComponents {
     }
     public static final DataComponentType<String> MAGIC_SCROLL_SPELL = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
-            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "magic_scroll_spell"),
+            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "spell"),
             DataComponentType.<String>builder().persistent(Codec.STRING).build()
     );
     public static final DataComponentType<Integer> MAGIC_SCROLL_MANA_COST = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
-            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "magic_scroll_mana_cost"),
+            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "mana_cost"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT).build()
+    );
+    public static final DataComponentType<Integer> MAGIC_SCROLL_SPELL_LEVEL = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "spell_level"),
             DataComponentType.<Integer>builder().persistent(Codec.INT).build()
     );
 }

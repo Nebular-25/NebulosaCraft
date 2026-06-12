@@ -8,18 +8,26 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.Rarity;
 import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.food.ModFoods;
-import net.nebular.survivalmod.item.custom.*;
+import net.nebular.survivalmod.item.custom.IronCopperAlloy;
 
 import java.util.function.Function;
 
 public class ModItems {
     public static final Item CHROMERITE_INGOT = registerItem("chromerite_ingot", Item::new);
-    public static final Item RAW_CHROMERITE = registerItem("raw_chromerite", Item::new);
+    public static final Item CHROMERITE_DUST = registerItem("chromerite_dust", Item::new);
+    public static final Item IRON_AND_COPPER_INGOT = registerItem("iron_and_copper_ingot", properties -> new Item(properties.stacksTo(32)));
+    public static final Item IRON_COPPER_ALLOY = registerItem("iron_copper_alloy", IronCopperAlloy::new);
+    public static final Item GOLD_SHEET = registerItem("gold_sheet", Item::new);
+    public static final Item COPPER_SHEET = registerItem("copper_sheet", Item::new);
 
-    public static final Item MAGIC_SCROLL = registerItem("magic_scroll", properties -> new MagicScroll(properties.stacksTo(1).durability(1)));
+    public static final Item BASIC_INK = registerItem("basic_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).stacksTo(16).rarity(Rarity.COMMON)));
+    public static final Item UNCOMMEN_INK = registerItem("uncommen_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final Item GLOW_INK = registerItem("glow_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).stacksTo(16).rarity(Rarity.RARE)));
+    public static final Item EPIC_INK = registerItem("epic_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).stacksTo(16).rarity(Rarity.EPIC)));
+    public static final Item PERFECT_INK = registerItem("perfect_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).stacksTo(16).rarity(Rarity.EPIC)));
 
     public static final Item STAR_BERRY = registerItem("star_berry", properties -> new Item(properties.food(ModFoods.STAR_BERRY, ModFoods.STAR_BERRY_CONSUMABLE)));
     public static final Item STAR_BERRY_SEEDS = registerItem("star_berry_seeds", Item::new);
@@ -36,7 +44,7 @@ public class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(fabricCreativeModeTabOutput -> {
             fabricCreativeModeTabOutput.accept(CHROMERITE_INGOT);
-            fabricCreativeModeTabOutput.accept(RAW_CHROMERITE);
+            fabricCreativeModeTabOutput.accept(CHROMERITE_DUST);
         } );
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(fabricCreativeModeTabOutput -> {
         } );
