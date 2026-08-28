@@ -2,9 +2,12 @@ package net.nebular.survivalmod.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -14,12 +17,17 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctions;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.nebular.survivalmod.block.ModBlocks;
+import net.nebular.survivalmod.block.custom.natural_blocks.ArcaneLeaves;
+import net.nebular.survivalmod.block.custom.natural_blocks.TomatoCropBlock;
 import net.nebular.survivalmod.item.ModItems;
 
 import java.util.Objects;
@@ -32,15 +40,11 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        dropSelfWhenSilkTouch(ModBlocks.QUICKSAND);
         dropSelf(ModBlocks.CHROMERITE_BLOCK);
         dropSelf(ModBlocks.RAW_CHROMERITE_BLOCK);
         dropSelf(ModBlocks.CHROMERITE_BRICKS);
-        dropSelf(ModBlocks.CHROMERITE_PILLAR);
 
-        add(ModBlocks.STAR_BERRY_BUSH, createBushDrops(ModItems.STAR_BERRY,1f,5f));
-
-        add(ModBlocks.ARCANE_LEAVES, createLeavesWithLootDrops(ModBlocks.ARCANE_LEAVES, ModBlocks.STAR_BERRY_BUSH, 1f, ModItems.GLOW_LEAF, 2f, 10f));
+        add(ModBlocks.ARCANE_LEAVES, createArcaneLeaves(ModBlocks.ARCANE_LEAVES, ModBlocks.STAR_BERRY_BUSH, 1f, ModItems.GLOW_LEAF, 2f, 10f));
         dropSelf(ModBlocks.ARCANE_LOG);
         dropSelf(ModBlocks.ARCANE_WOOD);
         dropSelf(ModBlocks.STRIPPED_ARCANE_LOG);
@@ -55,10 +59,32 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(ModBlocks.ARCANE_DOOR, this::createDoorTable);
         dropSelf(ModBlocks.ARCANE_TRAPDOOR);
 
+        LootItemCondition.Builder tomatoCropReady = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.TOMATO_CROP)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TomatoCropBlock.AGE, TomatoCropBlock.MAX_AGE));
+        this.add(ModBlocks.TOMATO_CROP, this.createCropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS, tomatoCropReady)
+                .withPool(LootPool.lootPool().when(tomatoCropReady).add(LootItem.lootTableItem(ModItems.ROTTEN_TOMATO).when(LootItemRandomChanceCondition.randomChance(0.06F))))
+        );
+
         add(ModBlocks.CHROMERITE_ORE, createMultipleOreDrops(ModBlocks.CHROMERITE_ORE, ModItems.CHROMERITE_DUST, 2f,4f));
         add(ModBlocks.CHROMERITE_DEEPSLATE_ORE, createMultipleOreDrops(ModBlocks.CHROMERITE_DEEPSLATE_ORE, ModItems.CHROMERITE_DUST, 3f,6f));
 
-        dropSelf(ModBlocks.IRON_COPPER_CASING);
+        this.dropWhenSilkTouch(ModBlocks.QUICKSAND);
+        add(ModBlocks.WILD_CROP, createWildCropDrops(FabricLootTableBuilder.copyOf(LootTable.EMPTY)));
+        dropSelf(ModBlocks.DRAGON_SAND);
+        dropSelf(ModBlocks.DRAGON_SANDSTONE);
+        dropSelf(ModBlocks.DRAGON_SANDSTONE_STAIR);
+        add(ModBlocks.DRAGON_SANDSTONE_SLAB, createSlabItemTable(ModBlocks.DRAGON_SANDSTONE_SLAB));
+        dropSelf(ModBlocks.SMOOTH_DRAGON_SANDSTONE);
+        dropSelf(ModBlocks.SMOOTH_DRAGON_SANDSTONE_STAIR);
+        add(ModBlocks.SMOOTH_DRAGON_SANDSTONE_SLAB, createSlabItemTable(ModBlocks.SMOOTH_DRAGON_SANDSTONE_SLAB));
+        dropSelf(ModBlocks.CUT_DRAGON_SANDSTONE);
+        add(ModBlocks.CUT_DRAGON_SANDSTONE_SLAB, createSlabItemTable(ModBlocks.CUT_DRAGON_SANDSTONE_SLAB));
+        dropSelf(ModBlocks.CHISELED_DRAGON_SANDSTONE);
+        dropSelf(ModBlocks.VOID_STONE);
+
+        dropSelf(ModBlocks.WORLD_EATER_EGG);
+
+        dropSelf(ModBlocks.WARPSTONE);
     }
 
     public LootTable.Builder createMultipleOreDrops(final Block block, Item drop, float minDrops, float maxDrops) {
@@ -69,18 +95,34 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                         .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
     }
 
-    public LootTable.Builder createLeavesWithLootDrops(final Block original, final Block sapling, final float saplingChances, Item loot, float minDrops, float maxDrops) {
+    public LootTable.Builder createArcaneLeaves(final Block original, final Block sapling, final float saplingChances, Item loot, float minDrops, float maxDrops) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createLeavesDrops(original, sapling, saplingChances).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(this.doesNotHaveShearsOrSilkTouch()).add(((LootPoolSingletonContainer.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(loot)))
                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
-                .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))));
+                .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))
+                ).withPool(
+                LootPool.lootPool()
+                        .when(
+                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.ARCANE_LEAVES)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ArcaneLeaves.HAS_BERRIES, true))
+                        )
+                        .add(LootItem.lootTableItem(ModItems.SPLENDOR_BERRIES))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 5.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))));
     }
 
-    public LootTable.Builder createBushDrops(final Item cropDrop, float minDrops, float maxDrops) {
-        return this.createSingleItemTable(cropDrop, UniformGenerator.between(minDrops, maxDrops));
-    }
-    public void dropSelfWhenSilkTouch(final Block block) {
-        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-            this.dropWhenSilkTouch(block);
+    public LootTable.Builder createWildCropDrops(FabricLootTableBuilder builder) {
+        LootPool.Builder poolbuilder = LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(4))
+                .add(LootItem.lootTableItem(Items.BEETROOT))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
+                .add(LootItem.lootTableItem(Items.CARROT))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
+                .add(LootItem.lootTableItem(Items.POTATO))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)))
+                .add(LootItem.lootTableItem(ModItems.TOMATO))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2)));
+
+        return builder.pool(poolbuilder.build());
     }
 }

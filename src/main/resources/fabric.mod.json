@@ -2,8 +2,8 @@
 	"schemaVersion": 1,
 	"id": "survival-mod",
 	"version": "${version}",
-	"name": "Survival Mod",
-	"description": "Survival not survival enough? Don't worry :>",
+	"name": "NebulosaCraft",
+	"description": "Something something mod stuff",
 	"authors": [
 		"Nebular"
 	],
@@ -30,7 +30,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.2",
-		"minecraft": "~26.1.2",
+		"minecraft": "~26.2",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

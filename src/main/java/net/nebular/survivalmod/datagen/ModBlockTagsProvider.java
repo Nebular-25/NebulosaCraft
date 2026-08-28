@@ -17,56 +17,90 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.CHROMERITE_ORE)
-                .add(ModBlocks.CHROMERITE_DEEPSLATE_ORE)
-                .add(ModBlocks.CHROMERITE_BLOCK)
-                .add(ModBlocks.RAW_CHROMERITE_BLOCK)
-                .add(ModBlocks.CHROMERITE_BRICKS)
-                .add(ModBlocks.CHROMERITE_PILLAR);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_ORE))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_DEEPSLATE_ORE))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.RAW_CHROMERITE_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE_STAIR))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTH_DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTH_DRAGON_SANDSTONE_STAIR))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTH_DRAGON_SANDSTONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.CUT_DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.CUT_DRAGON_SANDSTONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.CHISELED_DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.VOID_STONE))
+                .add(ModBlocks.getRK(ModBlocks.WARPSTONE));
 
-        valueLookupBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ModBlocks.QUICKSAND);
+        tag(BlockTags.SUPPORTS_CHORUS_PLANT)
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SAND))
+                .add(ModBlocks.getRK(ModBlocks.VOID_STONE));
+        tag(BlockTags.SUPPORTS_CHORUS_FLOWER)
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SAND))
+                .add(ModBlocks.getRK(ModBlocks.VOID_STONE));
 
-        valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE)
-                .add(ModBlocks.IRON_COPPER_CASING);
+        tag(BlockTags.DRAGON_IMMUNE)
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.CUT_DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.CHISELED_DRAGON_SANDSTONE))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SAND))
+                .add(ModBlocks.getRK(ModBlocks.VOID_STONE));
 
-        valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.CHROMERITE_ORE)
-                .add(ModBlocks.CHROMERITE_DEEPSLATE_ORE)
-                .add(ModBlocks.CHROMERITE_BLOCK)
-                .add(ModBlocks.RAW_CHROMERITE_BLOCK)
-                .add(ModBlocks.CHROMERITE_BLOCK)
-                .add(ModBlocks.CHROMERITE_BRICKS)
-                .add(ModBlocks.CHROMERITE_PILLAR);
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.getRK(ModBlocks.QUICKSAND))
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SAND));
 
-        valueLookupBuilder(BlockTags.LOGS)
-                .add(ModBlocks.ARCANE_LOG)
-                .add(ModBlocks.ARCANE_WOOD)
-                .add(ModBlocks.STRIPPED_ARCANE_LOG)
-                .add(ModBlocks.STRIPPED_ARCANE_WOOD);
-        valueLookupBuilder(BlockTags.PLANKS)
-                .add(ModBlocks.ARCANE_PLANKS);
-        valueLookupBuilder(BlockTags.WOODEN_STAIRS)
-                .add(ModBlocks.ARCANE_STAIRS);
-        valueLookupBuilder(BlockTags.WOODEN_SLABS)
-                .add(ModBlocks.ARCANE_SLAB);
-        valueLookupBuilder(BlockTags.WOODEN_BUTTONS)
-                .add(ModBlocks.ARCANE_BUTTON);
-        valueLookupBuilder(BlockTags.WOODEN_PRESSURE_PLATES)
-                .add(ModBlocks.ARCANE_PRESSURE_PLATE);
-        valueLookupBuilder(BlockTags.WOODEN_FENCES)
-                .add(ModBlocks.ARCANE_FENCE);
-        valueLookupBuilder(BlockTags.FENCE_GATES)
-                .add(ModBlocks.ARCANE_FENCE_GATE);
-        valueLookupBuilder(BlockTags.WOODEN_DOORS)
-                .add(ModBlocks.ARCANE_DOOR);
-        valueLookupBuilder(BlockTags.WOODEN_TRAPDOORS)
-                .add(ModBlocks.ARCANE_TRAPDOOR);
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.getRK(ModBlocks.WARPSTONE));
 
-        valueLookupBuilder(BlockTags.ICE_SPIKE_REPLACEABLE)
-                .add(ModBlocks.SUSPICIOUS_ICE);
-        valueLookupBuilder(BlockTags.LEAVES)
-                .add(ModBlocks.ARCANE_LEAVES);
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_ORE))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_DEEPSLATE_ORE))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.RAW_CHROMERITE_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_BLOCK))
+                .add(ModBlocks.getRK(ModBlocks.CHROMERITE_BRICKS));
+
+        tag(BlockTags.LOGS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_LOG))
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ARCANE_LOG))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ARCANE_WOOD));
+        tag(BlockTags.PLANKS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_PLANKS));
+        tag(BlockTags.WOODEN_STAIRS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_STAIRS));
+        tag(BlockTags.STAIRS)
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE_STAIR))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTH_DRAGON_SANDSTONE_STAIR));
+        tag(BlockTags.WOODEN_SLABS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_SLAB));
+        tag(BlockTags.SLABS)
+                .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTH_DRAGON_SANDSTONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.CUT_DRAGON_SANDSTONE_SLAB));
+        tag(BlockTags.WOODEN_BUTTONS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_BUTTON));
+        tag(BlockTags.WOODEN_PRESSURE_PLATES)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_PRESSURE_PLATE));
+        tag(BlockTags.WOODEN_FENCES)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_FENCE));
+        tag(BlockTags.FENCE_GATES)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_FENCE_GATE));
+        tag(BlockTags.WOODEN_DOORS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_DOOR));
+        tag(BlockTags.WOODEN_TRAPDOORS)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_TRAPDOOR));
+
+        tag(BlockTags.LEAVES)
+                .add(ModBlocks.getRK(ModBlocks.ARCANE_LEAVES));
+
+        tag(BlockTags.CROPS)
+                .add(ModBlocks.getRK(ModBlocks.TOMATO_CROP));
     }
 }

@@ -2,28 +2,25 @@ package net.nebular.survivalmod.block;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
-import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.PushReaction;
 import net.nebular.survivalmod.SurvivalMod;
-import net.nebular.survivalmod.block.custom.Quicksand;
-import net.nebular.survivalmod.block.custom.StrippableLogs;
-import net.nebular.survivalmod.block.custom.StrippableWoods;
-import net.nebular.survivalmod.block.custom.SuspiciousIce;
+import net.nebular.survivalmod.block.custom.*;
+import net.nebular.survivalmod.block.custom.natural_blocks.*;
 
-import java.awt.*;
 import java.util.function.Function;
 
 public class ModBlocks {
@@ -42,16 +39,14 @@ public class ModBlocks {
     public static final Block CHROMERITE_BRICKS = registerBlock("chromerite_tiles",
             Block::new, BlockBehaviour.Properties.of().strength(7f, 15f)
                     .requiresCorrectToolForDrops().sound(SoundType.TUFF_BRICKS));
-    public static final Block CHROMERITE_PILLAR = registerBlock("chromerite_pillar",
-            Block::new, BlockBehaviour.Properties.of().strength(7f, 15f)
-                    .requiresCorrectToolForDrops().sound(SoundType.TUFF_BRICKS));
 
     public static final Block STAR_BERRY_BUSH = registerBlock("star_berry_bush",
             SweetBerryBushBlock::new, BlockBehaviour.Properties
                     .of().strength(0f, 0f).sound(SoundType.SWEET_BERRY_BUSH).forceSolidOn().noCollision().pushReaction(PushReaction.DESTROY).noOcclusion());
 
-    public static final Block ARCANE_LEAVES = registerStairBlock("arcane_leaves",
-            properties -> new UntintedParticleLeavesBlock(0.04f, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, -4000), properties.sound(SoundType.CHERRY_LEAVES).noOcclusion()));
+    public static final Block ARCANE_LEAVES = registerSpecialBlock("arcane_leaves",
+            properties -> new ArcaneLeaves(0.05f,ParticleTypes.GLOW,
+                    properties.sound(SoundType.CHERRY_LEAVES).noOcclusion().randomTicks()));
     public static final Block ARCANE_LOG = registerBlock("arcane_log",
             StrippableLogs::new, BlockBehaviour.Properties
                     .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
@@ -67,34 +62,75 @@ public class ModBlocks {
     public static final Block ARCANE_PLANKS = registerBlock("arcane_planks",
             Block::new, BlockBehaviour.Properties
                     .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
-    public static final Block ARCANE_STAIRS = registerStairBlock("arcane_stairs",
+    public static final Block ARCANE_STAIRS = registerSpecialBlock("arcane_stairs",
             properties -> new  StairBlock(ModBlocks.ARCANE_PLANKS.defaultBlockState(),
                     properties.strength(2f, 3f).sound(SoundType.CHERRY_WOOD)));
     public static final Block ARCANE_SLAB = registerBlock("arcane_slab",
             SlabBlock::new, BlockBehaviour.Properties
                     .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
-    public static final Block ARCANE_BUTTON = registerStairBlock("arcane_button",
+    public static final Block ARCANE_BUTTON = registerSpecialBlock("arcane_button",
             properties -> new ButtonBlock(BlockSetType.CHERRY, 30,
                     properties.strength(2f)));
-    public static final Block ARCANE_PRESSURE_PLATE = registerStairBlock("arcane_pressure_plate",
+    public static final Block ARCANE_PRESSURE_PLATE = registerSpecialBlock("arcane_pressure_plate",
             properties -> new PressurePlateBlock(BlockSetType.CHERRY,
                     properties.strength(2f).forceSolidOn().noCollision().pushReaction(PushReaction.DESTROY)));
-    public static final Block ARCANE_FENCE = registerStairBlock("arcane_fence",
+    public static final Block ARCANE_FENCE = registerSpecialBlock("arcane_fence",
             properties -> new FenceBlock(properties.strength(2f).sound(SoundType.CHERRY_WOOD)));
-    public static final Block ARCANE_FENCE_GATE = registerStairBlock("arcane_fence_gate",
+    public static final Block ARCANE_FENCE_GATE = registerSpecialBlock("arcane_fence_gate",
             properties -> new FenceGateBlock(WoodType.CHERRY, properties.strength(2f).sound(SoundType.CHERRY_WOOD)));
-    public static final Block ARCANE_DOOR = registerStairBlock("arcane_door",
+    public static final Block ARCANE_DOOR = registerSpecialBlock("arcane_door",
             properties -> new DoorBlock(BlockSetType.CHERRY, properties.strength(2f).sound(SoundType.CHERRY_WOOD).noOcclusion()));
-    public static final Block ARCANE_TRAPDOOR = registerStairBlock("arcane_trapdoor",
+    public static final Block ARCANE_TRAPDOOR = registerSpecialBlock("arcane_trapdoor",
             properties -> new TrapDoorBlock(BlockSetType.CHERRY, properties.strength(2f).sound(SoundType.CHERRY_WOOD).noOcclusion()));
 
+    public static final Block TOMATO_CROP = registerBlockWithoutBlockItem("tomato_crop", properties ->
+            new TomatoCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
+
     public static final Block QUICKSAND = registerBlock("quicksand", Quicksand::new,BlockBehaviour.Properties
-            .of().strength(0.5F).sound(SoundType.SAND).forceSolidOn().noCollision());
-    public static final Block SUSPICIOUS_ICE = registerStairBlock("suspicious_ice",
-    properties -> new SuspiciousIce(properties.strength(0.5f).sound(SoundType.GLASS).pushReaction(PushReaction.DESTROY)));
-    public static final Block IRON_COPPER_CASING = registerBlock("iron_copper_casing",
-            Block::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.WOOD));
+            .of().strength(0.5F).sound(SoundType.SAND).dynamicShape().noOcclusion().isSuffocating(Blocks::always).isViewBlocking(Blocks::never).noCollision());
+    public static final Block WEAK_ICE = registerSpecialBlock("weak_ice",
+            properties -> new WeakIce(properties.strength(0.5f).sound(SoundType.GLASS).pushReaction(PushReaction.DESTROY).noOcclusion()));
+    public static final Block DRAGON_SAND = registerSpecialBlock("dragon_sand", properties -> new SandBlock(
+            new ColorRGBA(0x2E213A), properties.instrument(NoteBlockInstrument.SNARE).strength(0.55f).sound(SoundType.SAND)));
+    public static final Block DRAGON_SANDSTONE = registerSpecialBlock("dragon_sandstone", properties -> new Block(
+            properties.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block DRAGON_SANDSTONE_STAIR = registerSpecialBlock("dragon_sandstone_stair", properties -> new StairBlock(DRAGON_SANDSTONE.defaultBlockState() ,
+            properties.requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block DRAGON_SANDSTONE_SLAB = registerSpecialBlock("dragon_sandstone_slab", properties -> new SlabBlock(
+            properties.requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block SMOOTH_DRAGON_SANDSTONE = registerSpecialBlock("smooth_dragon_sandstone", properties -> new Block(
+            properties.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block SMOOTH_DRAGON_SANDSTONE_STAIR = registerSpecialBlock("smooth_dragon_sandstone_stair", properties -> new StairBlock(SMOOTH_DRAGON_SANDSTONE.defaultBlockState() ,
+            properties.requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block SMOOTH_DRAGON_SANDSTONE_SLAB = registerSpecialBlock("smooth_dragon_sandstone_slab", properties -> new SlabBlock(
+            properties.requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block CUT_DRAGON_SANDSTONE = registerSpecialBlock("cut_dragon_sandstone", properties -> new Block(
+            properties.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block CUT_DRAGON_SANDSTONE_SLAB = registerSpecialBlock("cut_dragon_sandstone_slab", properties -> new SlabBlock(
+            properties.requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block CHISELED_DRAGON_SANDSTONE = registerSpecialBlock("chiseled_dragon_sandstone", properties -> new Block(
+            properties.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.85f)));
+    public static final Block VOID_STONE = registerSpecialBlock("void_stone", properties -> new Block(
+            properties.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1f, 10f)));
+
+    public static final Block WILD_CROP = registerSpecialBlock("wild_crop",
+            properties -> new TallGrassBlock(properties.replaceable().noCollision().noOcclusion().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
+    public static final Block WARPSTONE = registerSpecialBlock("warpstone",
+            properties -> new Warpstone(properties.strength(5f, 5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+    public static final Block WORLD_EATER_EGG = registerSpecialBlock("world_eater_egg",
+            properties -> new WorldEaterEgg(properties.strength(3f, 9f).lightLevel(state -> 5).sound(SoundType.SOUL_SOIL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+
+    public static ResourceKey<Block> getRK(Block block){
+        return BuiltInRegistries.BLOCK.getResourceKey(block).get();
+    }
+
+    private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name))));
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name), toRegister);
+    }
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties settings) {
         Block toRegister = function.apply(settings.setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name))));
@@ -102,7 +138,7 @@ public class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name), toRegister);
     }
 
-    private static Block registerStairBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
+    private static Block registerSpecialBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name))));
         registerBlockItem(name, toRegister);
         return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name), toRegister);
@@ -123,7 +159,6 @@ public class ModBlocks {
             fabricCreativeModeTabOutput.accept(CHROMERITE_BLOCK);
             fabricCreativeModeTabOutput.accept(RAW_CHROMERITE_BLOCK);
             fabricCreativeModeTabOutput.accept(CHROMERITE_BRICKS);
-            fabricCreativeModeTabOutput.accept(CHROMERITE_PILLAR);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(fabricCreativeModeTabOutput -> {
             fabricCreativeModeTabOutput.accept(CHROMERITE_ORE);

@@ -9,16 +9,13 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 public class ModFoods {
-    public static final FoodProperties STAR_BERRY = new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build();
     public static final FoodProperties GLOW_LEAF = new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build();
     public static final FoodProperties INK = new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().build();
+    public static final FoodProperties SPLENDOR_BERRIES = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
+    public static final FoodProperties TOMATO = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
+    public static final FoodProperties TOMATO_SOUP = new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build();
 
-    public static final Consumable STAR_BERRY_CONSUMABLE = Consumables.defaultFood()
-            .consumeSeconds(1.5f)
-            .sound(SoundEvents.GENERIC_EAT)
-            .hasConsumeParticles(true)
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1), 1f))
-            .build();
+
     public static final Consumable GLOW_LEAF_CONSUMABLE = Consumables.defaultFood()
             .consumeSeconds(1f)
             .sound(SoundEvents.GENERIC_EAT)
@@ -29,6 +26,18 @@ public class ModFoods {
             .sound(SoundEvents.HONEY_DRINK)
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 400,1)))
             .hasConsumeParticles(false)
+            .build();
+    public static final Consumable ROTTEN_TOMATO_CONSUMABLE = Consumables.defaultFood()
+            .consumeSeconds(1.6f)
+            .sound(SoundEvents.GENERIC_EAT)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 200, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 600, 1)))
+            .hasConsumeParticles(true)
+            .build();
+    public static final Consumable TOMATO_SOUP_CONSUMABLE = Consumables.defaultDrink()
+            .consumeSeconds(1.6f)
+            .sound(SoundEvents.GENERIC_DRINK)
+            .hasConsumeParticles(true)
             .build();
 
 }

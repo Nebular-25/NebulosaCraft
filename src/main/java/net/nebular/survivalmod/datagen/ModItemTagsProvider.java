@@ -20,58 +20,56 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider registries) {
-        valueLookupBuilder(ModTags.Items.ARCANE_PLANK_CRAFTABLE)
-                .add(Item.byBlock(ModBlocks.ARCANE_LOG))
-                .add(Item.byBlock(ModBlocks.STRIPPED_ARCANE_LOG))
-                .add(Item.byBlock(ModBlocks.ARCANE_WOOD))
-                .add(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD));
+        tag(ModTags.Items.ARCANE_PLANK_CRAFTABLE)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LOG)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_LOG)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_WOOD)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD)));
 
-        valueLookupBuilder(ItemTags.PLANKS)
-                .add(Item.byBlock(ModBlocks.ARCANE_PLANKS));
-        valueLookupBuilder(ItemTags.WOODEN_STAIRS)
-                .add(Item.byBlock(ModBlocks.ARCANE_STAIRS));
-        valueLookupBuilder(ItemTags.WOODEN_SLABS)
-                .add(Item.byBlock(ModBlocks.ARCANE_SLAB));
-        valueLookupBuilder(ItemTags.WOODEN_BUTTONS)
-                .add(Item.byBlock(ModBlocks.ARCANE_BUTTON));
-        valueLookupBuilder(ItemTags.WOODEN_PRESSURE_PLATES)
-                .add(Item.byBlock(ModBlocks.ARCANE_PRESSURE_PLATE));
-        valueLookupBuilder(ItemTags.WOODEN_FENCES)
-                .add(Item.byBlock(ModBlocks.ARCANE_FENCE));
-        valueLookupBuilder(ItemTags.FENCE_GATES)
-                .add(Item.byBlock(ModBlocks.ARCANE_FENCE_GATE));
-        valueLookupBuilder(ItemTags.WOODEN_DOORS)
-                .add(Item.byBlock(ModBlocks.ARCANE_DOOR));
-        valueLookupBuilder(ItemTags.WOODEN_TRAPDOORS)
-                .add(Item.byBlock(ModBlocks.ARCANE_TRAPDOOR));
+        tag(ItemTags.PLANKS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PLANKS)));
+        tag(ItemTags.WOODEN_STAIRS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_STAIRS)));
+        tag(ItemTags.WOODEN_SLABS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_SLAB)));
+        tag(ItemTags.WOODEN_BUTTONS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_BUTTON)));
+        tag(ItemTags.WOODEN_PRESSURE_PLATES)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PRESSURE_PLATE)));
+        tag(ItemTags.WOODEN_FENCES)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE)));
+        tag(ItemTags.FENCE_GATES)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE_GATE)));
+        tag(ItemTags.WOODEN_DOORS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_DOOR)));
+        tag(ItemTags.WOODEN_TRAPDOORS)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_TRAPDOOR)));
 
-        valueLookupBuilder(ItemTags.LOGS_THAT_BURN)
-                .add(Item.byBlock(ModBlocks.ARCANE_LOG))
-                .add(Item.byBlock(ModBlocks.STRIPPED_ARCANE_LOG))
-                .add(Item.byBlock(ModBlocks.ARCANE_WOOD))
-                .add(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD));
+        tag(ItemTags.LOGS_THAT_BURN)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LOG)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_LOG)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_WOOD)))
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD)));
 
-        valueLookupBuilder(ModTags.Items.INK_BOTTLES)
-                .add(ModItems.BASIC_INK)
-                .add(ModItems.UNCOMMEN_INK)
-                .add(ModItems.GLOW_INK)
-                .add(ModItems.EPIC_INK)
-                .add(ModItems.PERFECT_INK);
+        tag(ModTags.Items.INK_BOTTLES)
+                .add(ModItems.getRK(ModItems.BASIC_INK))
+                .add(ModItems.getRK(ModItems.UNCOMMEN_INK))
+                .add(ModItems.getRK(ModItems.GLOW_INK))
+                .add(ModItems.getRK(ModItems.EPIC_INK))
+                .add(ModItems.getRK(ModItems.PERFECT_INK));
 
-        valueLookupBuilder(ItemTags.LEAVES)
-                .add(Item.byBlock(ModBlocks.ARCANE_LEAVES));
+        tag(ItemTags.LEAVES)
+                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LEAVES)));
 
-        valueLookupBuilder(ModTags.Items.SHEETS)
-                .add(ModItems.COPPER_SHEET)
-                .add(ModItems.GOLD_SHEET);
+        tag(ModTags.Items.TOMATOES)
+                .add(ModItems.getRK(ModItems.TOMATO))
+                .add(ModItems.getRK(ModItems.ROTTEN_TOMATO));
 
-        valueLookupBuilder(ModTags.Items.INDUSTRIAL_ITEMS)
-                .add(ModItems.COPPER_SHEET)
-                .add(ModItems.GOLD_SHEET)
-                .add(ModItems.IRON_AND_COPPER_INGOT)
-                .add(ModItems.IRON_COPPER_ALLOY)
-                .add(Item.byBlock(ModBlocks.IRON_COPPER_CASING))
-                .add(ModItems.CHROMERITE_DUST);
+        tag(ItemTags.CREEPER_DROP_MUSIC_DISCS)
+                .add(ModItems.getRK(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC));
+
+        tag(ItemTags.PIGLIN_LOVED)
+                .add(ModItems.getRK(ModItems.GILDED_MUSIC_DISC));
     }
 }
 
