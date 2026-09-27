@@ -14,9 +14,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.nebular.survivalmod.advancements.ModCriterions;
+import net.nebular.survivalmod.datagen.advancements.ModCriterions;
 
 public class WorldEaterEgg extends FallingBlock {
     public WorldEaterEgg(Properties properties) {

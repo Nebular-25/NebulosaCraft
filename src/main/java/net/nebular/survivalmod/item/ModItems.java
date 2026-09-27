@@ -2,15 +2,19 @@ package net.nebular.survivalmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.food.ModFoods;
-import net.nebular.survivalmod.item.custom.TestItem;
+import net.nebular.survivalmod.item.custom.RottenTomato;
+import net.nebular.survivalmod.item.custom.ChromeriteDustedStick;
 import net.nebular.survivalmod.item.custom.WarpCompass;
 import net.nebular.survivalmod.sound.ModJukeboxSongsProvider;
 
@@ -26,6 +30,16 @@ public class ModItems {
     public static final Item ENDER_DRAGON_TOOTH = registerItem("ender_dragon_tooth", Item::new);
     public static final Item ENDER_DRAGON_WING = registerItem("ender_dragon_wing", Item::new);
 
+    public static final Item ENDER_DRAGON_HELMET = registerItem("ender_dragon_helmet", properties -> new Item(
+            properties.humanoidArmor(ModArmorMaterial.ENDER_DRAGON_ARMOR_MATERIAL, ArmorType.HELMET)));
+    public static final Item ENDER_DRAGON_CHESTPLATE = registerItem("ender_dragon_chestplate", properties -> new Item(
+            properties.humanoidArmor(ModArmorMaterial.ENDER_DRAGON_ARMOR_MATERIAL, ArmorType.CHESTPLATE).component(DataComponents.GLIDER, Unit.INSTANCE)));
+    public static final Item ENDER_DRAGON_LEGGINGS = registerItem("ender_dragon_leggings", properties -> new Item(
+            properties.humanoidArmor(ModArmorMaterial.ENDER_DRAGON_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
+    public static final Item ENDER_DRAGON_BOOTS = registerItem("ender_dragon_boots", properties -> new Item(
+            properties.humanoidArmor(ModArmorMaterial.ENDER_DRAGON_ARMOR_MATERIAL, ArmorType.BOOTS)));
+
+
     public static final Item BASIC_INK = registerItem("basic_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).usingConvertsTo(GLASS_BOTTLE).stacksTo(16).rarity(Rarity.COMMON)));
     public static final Item UNCOMMEN_INK = registerItem("uncommen_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).usingConvertsTo(GLASS_BOTTLE).stacksTo(16).rarity(Rarity.UNCOMMON)));
     public static final Item GLOW_INK = registerItem("glow_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).usingConvertsTo(GLASS_BOTTLE).stacksTo(16).rarity(Rarity.RARE)));
@@ -35,11 +49,11 @@ public class ModItems {
     public static final Item GLOW_LEAF = registerItem("glow_leaf", properties -> new Item(properties.food(ModFoods.GLOW_LEAF, ModFoods.GLOW_LEAF_CONSUMABLE)));
     public static final Item SPLENDOR_BERRIES = registerItem("splendor_berries", properties -> new Item(properties.food(ModFoods.SPLENDOR_BERRIES)));
     public static final Item TOMATO = registerItem("tomato", properties -> new Item(properties.food(ModFoods.TOMATO)));
-    public static final Item ROTTEN_TOMATO = registerItem("rotten_tomato", properties -> new Item(properties.food(ModFoods.TOMATO, ModFoods.ROTTEN_TOMATO_CONSUMABLE)));
+    public static final Item ROTTEN_TOMATO = registerItem("rotten_tomato", RottenTomato::new);
     public static final Item TOMATO_SEEDS = registerItem("tomato_seeds", properties -> new BlockItem(ModBlocks.TOMATO_CROP, properties.useItemDescriptionPrefix()));
     public static final Item TOMATO_SOUP = registerItem("tomato_soup", properties -> new Item(properties.stacksTo(1).usingConvertsTo(Items.BOWL).food(ModFoods.TOMATO_SOUP, ModFoods.TOMATO_SOUP_CONSUMABLE)));
 
-    public static final Item TEST_ITEM = registerItem("test_item", properties -> new TestItem(properties.stacksTo(1)));
+    public static final Item CHROMERITE_DUSTED_STICK = registerItem("chromerite_dusted_stick", properties -> new ChromeriteDustedStick(properties.stacksTo(1).durability(140)));
 
     public static final Item WARP_COMPASS = registerItem("warp_compass", properties -> new WarpCompass(properties.stacksTo(1).useCooldown(5)));
 

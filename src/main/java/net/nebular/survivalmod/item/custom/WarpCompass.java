@@ -6,10 +6,13 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,11 +20,13 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.nebular.survivalmod.advancements.ModCriterions;
+import net.nebular.survivalmod.block.entity.blockentities.magic.ConnectorBlockEntity;
+import net.nebular.survivalmod.datagen.advancements.ModCriterions;
 import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.components.ModComponents;
 import net.nebular.survivalmod.components.WarpStoneComponent;
 import net.nebular.survivalmod.item.ModItems;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -57,29 +62,36 @@ public class WarpCompass extends Item {
                                 .withStyle(ChatFormatting.BLUE);
 
                         player.sendOverlayMessage(actionbarText);
-                        itemStack.set(ModComponents.WarpStoneData, new WarpStoneComponent(warpPos, warpNames, selectedWarp));
+                        itemStack.set(ModComponents.WarpStoneData, new WarpStoneComponent(warpPos, warpNames, selectedWarp, true));
 
                         return InteractionResult.PASS;
                     } else {
                         GlobalPos pos = new GlobalPos(level.dimension(), warpPos.get(selectedWarp));
-                            if (!level.getBlockState(pos.pos().offset(0, -1, 0)).getBlock().equals(ModBlocks.WARPSTONE)) {
-                                if (warpPos.size() == 1) {
-                                    itemStack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
-                                    itemStack.remove(ModComponents.WarpStoneData);
-                                } else {
-                                    warpPos.remove(selectedWarp);
-                                    warpNames.remove(selectedWarp);
-                                    itemStack.set(ModComponents.WarpStoneData, new WarpStoneComponent(warpPos, warpNames,0));
+                            if ((level.getBlockEntity(pos.pos().offset(0, -1, 0)) instanceof ConnectorBlockEntity copperConnector)&&
+                                    level.getBlockState(pos.pos().offset(0, -1, 0)).getBlock().equals(ModBlocks.WARPSTONE)) {
+                                if(copperConnector.getMana() != 1500){
+                                    player.playSound(SoundEvents.ITEM_BREAK.value());
+                                    return InteractionResult.FAIL;
                                 }
-                                player.playSound(SoundEvents.ITEM_BREAK.value());
-                                return InteractionResult.FAIL;
+                                if (player instanceof ServerPlayer serverPlayer) {
+                                    ModCriterions.USE_WARP_COMPASS.trigger(serverPlayer);
+                                }
+                                copperConnector.setMana(0);
+                                player.setPos(Vec3.atCenterOf(warpPos.get(selectedWarp)));
+                                player.playSound(SoundEvents.PLAYER_TELEPORT);
+                            }else{
+                                if(!level.getBlockState(warpPos.get(selectedWarp).offset(0, -1, 0)).getBlock().equals(ModBlocks.WARPSTONE)) {
+                                    if (warpPos.size() == 1) {
+                                        itemStack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+                                        itemStack.remove(ModComponents.WarpStoneData);
+                                    } else {
+                                        warpPos.remove(selectedWarp);
+                                        warpNames.remove(selectedWarp);
+                                        itemStack.set(ModComponents.WarpStoneData, new WarpStoneComponent(warpPos, warpNames, 0, true));
+                                    }
+                                    player.playSound(SoundEvents.ITEM_BREAK.value());
+                                }
                             }
-
-                        if(player instanceof ServerPlayer serverPlayer) {
-                            ModCriterions.USE_WARP_COMPASS.trigger(serverPlayer);
-                        }
-                        player.setPos(Vec3.atCenterOf(warpPos.get(selectedWarp)));
-                        player.playSound(SoundEvents.PLAYER_TELEPORT);
                     }
                     return InteractionResult.SUCCESS;
                 }
@@ -96,9 +108,9 @@ public class WarpCompass extends Item {
         List<String> warpName = itemStack.get(ModComponents.WarpStoneData).warpName();
             for (int i = 0; i < warpPos.size(); i++) {
                 if (i == selectedWarp) {
-                    textConsumer.accept(Component.translatable("itemTooltip.survival_mod.warp_compass", warpPos.get(i).getX(), warpPos.get(i).getY(), warpPos.get(i).getZ(), warpName.get(i)).withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD));
+                    textConsumer.accept(Component.literal("Position: " + warpPos.get(i).getX() + " " + warpPos.get(i).getY() + " " + warpPos.get(i).getZ()+ " Name: " + warpName.get(i)).withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD));
                 } else {
-                    textConsumer.accept(Component.translatable("itemTooltip.survival_mod.warp_compass", warpPos.get(i).getX(), warpPos.get(i).getY(), warpPos.get(i).getZ(), warpName.get(i)).withStyle(ChatFormatting.GRAY));
+                    textConsumer.accept(Component.literal("Position: " + warpPos.get(i).getX() + " " + warpPos.get(i).getY() + " " + warpPos.get(i).getZ()+ " Name: " + warpName.get(i)).withStyle(ChatFormatting.GRAY));
                 }
             }
         }

@@ -3,8 +3,10 @@ package net.nebular.survivalmod.block.custom.natural_blocks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -19,8 +21,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.nebular.survivalmod.item.ModItems;
@@ -65,18 +69,25 @@ public class ArcaneLeaves extends UntintedParticleLeavesBlock implements Bonemea
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if(state.getValue(HAS_BERRIES).equals(false)) {
-            if (state.getValue(PERSISTENT).equals(true)){
-                if (new Random().nextInt(3) == 0) {
-                    this.growBerries(level, pos, state);
-                } else {
-                    if (state.getValue(DISTANCE) == 7) {
-                        dropResources(state, level, pos);
-                        level.removeBlock(pos, false);
-                    }
-                }
+
+        if(!state.getValue(HAS_BERRIES)) {
+            if(random.nextInt(50) == 0) {
+                this.growBerries(level, pos, state);
             }
         }
+
+
+        if (this.decaying(state)) {
+            dropResources(state, level, pos);
+            level.removeBlock(pos, false);
+        }
+
+        super.randomTick(state, level, pos, random);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return true;
     }
 
     @Override
@@ -93,7 +104,7 @@ public class ArcaneLeaves extends UntintedParticleLeavesBlock implements Bonemea
 
     @Override
     public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
-        return level.getBlockState(pos.above()).isAir() && level.isInsideBuildHeight(pos.above());
+        return !state.getValue(HAS_BERRIES);
     }
 
     @Override
@@ -104,11 +115,6 @@ public class ArcaneLeaves extends UntintedParticleLeavesBlock implements Bonemea
     @Override
     public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
         this.growBerries(level, pos, state);
-    }
-
-    @Override
-    protected int getLightDampening(final BlockState state) {
-        return 1;
     }
 
     @Override
@@ -124,6 +130,8 @@ public class ArcaneLeaves extends UntintedParticleLeavesBlock implements Bonemea
     }
 
     protected void growBerries(final Level level, final BlockPos pos, final BlockState state) {
-        level.setBlockAndUpdate(pos, state.setValue(HAS_BERRIES, true));
+        BlockState newState = state.setValue(HAS_BERRIES, true);
+        level.setBlock(pos, newState, 2);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(newState));
     }
 }

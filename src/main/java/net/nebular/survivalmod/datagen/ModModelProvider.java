@@ -12,24 +12,26 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.nebular.survivalmod.block.ModBlocks;
+import net.nebular.survivalmod.block.custom.CalibratedRedstoneLamp;
+import net.nebular.survivalmod.block.custom.magic_blocks.CopperConnector;
 import net.nebular.survivalmod.block.custom.natural_blocks.ArcaneLeaves;
 import net.nebular.survivalmod.block.custom.natural_blocks.TomatoCropBlock;
+import net.nebular.survivalmod.item.ModArmorMaterial;
 import net.nebular.survivalmod.item.ModItems;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
 import static net.minecraft.client.data.models.model.TextureMapping.getBlockTexture;
@@ -39,17 +41,10 @@ public class ModModelProvider extends FabricModelProvider {
     private final Map<ModelTemplate, Identifier> models = new HashMap<>();
     private static final Map<Block, BlockStateGeneratorSupplier> FULL_BLOCK_MODEL_CUSTOM_GENERATORS = Map.of(Blocks.STONE, BlockModelGenerators::createMirroredCubeGenerator, Blocks.DEEPSLATE, BlockModelGenerators::createMirroredColumnGenerator, Blocks.MUD_BRICKS, BlockModelGenerators::createNorthWestMirroredCubeGenerator);
     private @Nullable Variant fullBlock;
+    private static final PropertyDispatch<VariantMutator> ROTATIONS_COLUMN_WITH_FACING = PropertyDispatch.modify(BlockStateProperties.FACING).select(Direction.DOWN, X_ROT_180).select(Direction.UP, NOP).select(Direction.NORTH, X_ROT_90).select(Direction.SOUTH, X_ROT_90.then(Y_ROT_180)).select(Direction.WEST, X_ROT_90.then(Y_ROT_270)).select(Direction.EAST, X_ROT_90.then(Y_ROT_90));
 
     public ModModelProvider(FabricPackOutput output) {
         super(output);
-    }
-
-    public static TextureMapping MultiTextureBlock(final Block block) {
-        return (new TextureMapping()).put(TextureSlot.PARTICLE, getBlockTexture(block, "_front")).put(TextureSlot.BOTTOM, getBlockTexture(block, "_bottom")).put(TextureSlot.TOP, getBlockTexture(block, "_top"))
-                .put(TextureSlot.SIDE, getBlockTexture(block, "_side")).put(TextureSlot.FRONT, getBlockTexture(block, "_front"))
-                .put(TextureSlot.NORTH, getBlockTexture(block, "_front")).put(TextureSlot.SOUTH, getBlockTexture(block, "_front"))
-                .put(TextureSlot.EAST, getBlockTexture(block, "_side")).put(TextureSlot.WEST, getBlockTexture(block, "_side"))
-                .put(TextureSlot.UP, getBlockTexture(block, "_top")).put(TextureSlot.DOWN, getBlockTexture(block, "_bottom"));
     }
 
     public Identifier getOrCreateModel(final ModelTemplate modelTemplate, final Block block, TextureMapping mapping, BlockModelGenerators blockModelGenerators) {
@@ -95,8 +90,47 @@ public class ModModelProvider extends FabricModelProvider {
         return fullBlock;
     }
 
-    public static TextureMapping chromerite_tube(Block block) {
-        return new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(block, "_on"));
+    public static TextureMapping cubeWithSuffix(Block block, String suffix){
+        return new TextureMapping()
+                .put(TextureSlot.ALL, getBlockTexture(block, suffix))
+                .put(TextureSlot.UP, getBlockTexture(block, suffix))
+                .put(TextureSlot.DOWN, getBlockTexture(block, suffix));
+    }
+
+    public final void createCalibratedRedstoneLamp(BlockModelGenerators blockModelGenerators, Block block) {
+        Function<Integer, Identifier> createModel = (signal) -> {
+            String var10000;
+            switch (signal) {
+                case 1 -> var10000 = "_1"; case 2 -> var10000 = "_2";
+                case 3 -> var10000 = "_3"; case 4 -> var10000 = "_4";
+                case 5 -> var10000 = "_5"; case 6 -> var10000 = "_6";
+                case 7 -> var10000 = "_7"; case 8 -> var10000 = "_8";
+                case 9 -> var10000 = "_9"; case 10 -> var10000 = "_10";
+                case 11 -> var10000 = "_11"; case 12 -> var10000 = "_12";
+                case 13 -> var10000 = "_13"; case 14 -> var10000 = "_14";
+                case 15 -> var10000 = "_15";
+                default -> var10000 = "_0";
+            }
+
+            String suffix = var10000;
+            TextureMapping texture = cubeWithSuffix(block, suffix);
+            return ModelTemplates.CUBE.createWithSuffix(block, suffix, texture, blockModelGenerators.modelOutput);
+        };
+        Identifier model = ModelTemplates.CUBE.create(block, cubeWithSuffix(block, "_0"), blockModelGenerators.modelOutput);
+        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(CalibratedRedstoneLamp.SIGNAL).generate((signal) -> plainVariant(createModel.apply(signal)))));
+        blockModelGenerators.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
+    }
+
+    public final void createRedstoneBooster(BlockModelGenerators blockModelGenerators, Block block) {
+        Identifier model = TexturedModel.CUBE_TOP_BOTTOM.create(block, blockModelGenerators.modelOutput);
+        blockModelGenerators.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
+        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, plainVariant(model)).with(ROTATIONS_COLUMN_WITH_FACING));
+    }
+
+    public final void createConnector(BlockModelGenerators blockModelGenerators, Block block) {
+        MultiVariant on = plainVariant(TexturedModel.CUBE.create(block, blockModelGenerators.modelOutput));
+        MultiVariant off = plainVariant(blockModelGenerators.createSuffixedVariant(block, "_off", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(createBooleanModelDispatch(CopperConnector.POWERED, on, off)));
     }
 
     @Override
@@ -105,10 +139,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(CHROMERITE_ORE);
         blockModelGenerators.createTrivialCube(CHROMERITE_DEEPSLATE_ORE);
         blockModelGenerators.createTrivialCube(CHROMERITE_BLOCK);
-        blockModelGenerators.createTrivialCube(RAW_CHROMERITE_BLOCK);
         blockModelGenerators.createTrivialCube(CHROMERITE_BRICKS);
-
-        blockModelGenerators.createCrossBlock(STAR_BERRY_BUSH, PlantType.NOT_TINTED, BlockStateProperties.AGE_3, 0, 1, 2, 3);
 
         Identifier noBerriesLeavesIdentifier = TexturedModel.LEAVES.create(ARCANE_LEAVES, blockModelGenerators.modelOutput);
         Identifier berriesLeavesIdentifier = blockModelGenerators.createSuffixedVariant(ARCANE_LEAVES, "_splendor_berries", ModelTemplates.LEAVES, TextureMapping::cube);
@@ -116,6 +147,8 @@ public class ModModelProvider extends FabricModelProvider {
                 .with(createBooleanModelDispatch(ArcaneLeaves.HAS_BERRIES,
                         new MultiVariant(WeightedList.<Variant>builder().add(new Variant(berriesLeavesIdentifier)).build()),
                         new MultiVariant(WeightedList.<Variant>builder().add(new Variant(noBerriesLeavesIdentifier)).build()))));
+        blockModelGenerators.createPlantWithDefaultItem(ARCANE_SAPLING, POTTED_ARCANE_SAPLING, PlantType.NOT_TINTED);
+
         blockModelGenerators.woodProvider(ARCANE_LOG).logWithHorizontal(ARCANE_LOG).wood(ARCANE_WOOD);
         blockModelGenerators.woodProvider(STRIPPED_ARCANE_LOG).logWithHorizontal(STRIPPED_ARCANE_LOG).wood(STRIPPED_ARCANE_WOOD);
         blockModelGenerators.family(ARCANE_PLANKS)
@@ -146,6 +179,15 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialBlock(WARPSTONE, TexturedModel.COLUMN_ALT);
 
         blockModelGenerators.createNonTemplateModelBlock(WORLD_EATER_EGG);
+
+        createCalibratedRedstoneLamp(blockModelGenerators, CALIBRATED_REDSTONE_LAMP);
+        createRedstoneBooster(blockModelGenerators, REDSTONE_LAUNCHER);
+
+        blockModelGenerators.createNonTemplateModelBlock(BREWING_CAULDRON);
+
+        createConnector(blockModelGenerators, COPPER_CONNECTOR);
+        blockModelGenerators.createTrivialBlock(MANA_CONDENSER, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createTrivialBlock(MANA_TURBINE, TexturedModel.COLUMN_ALT);
     }
 
     @Override
@@ -156,6 +198,15 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_SCALE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_TOOTH, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_WING, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_HELMET, ModArmorMaterial.ENDER_DRAGON_KEY,
+                ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_CHESTPLATE, ModArmorMaterial.ENDER_DRAGON_KEY,
+                ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_LEGGINGS, ModArmorMaterial.ENDER_DRAGON_KEY,
+                ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_BOOTS, ModArmorMaterial.ENDER_DRAGON_KEY,
+                ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
 
         itemModelGenerators.generateFlatItem(ModItems.BASIC_INK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.UNCOMMEN_INK, ModelTemplates.FLAT_ITEM);
@@ -168,8 +219,9 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.TOMATO, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ROTTEN_TOMATO, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.TOMATO_SOUP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(WILD_CROP.asItem(), ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(ModItems.TEST_ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CHROMERITE_DUSTED_STICK, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.WARP_COMPASS, ModelTemplates.FLAT_ITEM);
 

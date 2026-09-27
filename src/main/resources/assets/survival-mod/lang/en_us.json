@@ -6,13 +6,18 @@
   "item.survival-mod.ender_dragon_tooth": "Ender Dragon Tooth",
   "item.survival-mod.ender_dragon_wing": "Ender Dragon Wing",
 
+  "item.survival-mod.ender_dragon_helmet": "Ender Dragon Helmet",
+  "item.survival-mod.ender_dragon_chestplate": "Ender Dragon Chestplate",
+  "item.survival-mod.ender_dragon_leggings": "Ender Dragon Leggings",
+  "item.survival-mod.ender_dragon_boots": "Ender Dragon Boots",
+
   "item.survival-mod.basic_ink": "Basic Ink",
   "item.survival-mod.uncommen_ink": "Uncommen Ink",
   "item.survival-mod.glow_ink": "Glowing Ink",
   "item.survival-mod.epic_ink": "Epic Ink",
   "item.survival-mod.perfect_ink": "Perfect Ink",
 
-  "item.survival-mod.test_item": "Test Item",
+  "item.survival-mod.chromerite_dusted_stick": "Chromerite Dusted Stick",
 
   "item.survival-mod.warp_compass": "Warp Compass",
 
@@ -29,12 +34,18 @@
   "item.survival-mod.music_disc_void": "Music Disc",
   "item.survival-mod.music_disc_claws": "Music Disc",
 
-  "item.minecraft.potion.effect.sliding_potion": "Sliding Potion",
-  "item.minecraft.splash_potion.effect.sliding_potion": "Sliding Splash Potion",
-  "item.minecraft.lingering_potion.effect.sliding_potion": "Sliding Lingering Potion",
-  "item.minecraft.potion.effect.water_miner_potion": "Water Miner Potion",
-  "item.minecraft.splash_potion.effect.water_miner_potion": "Water Miner Splash Potion",
-  "item.minecraft.lingering_potion.effect.water_miner_potion": "Water Miner Lingering Potion",
+  "item.minecraft.potion.effect.sliding": "Sliding Potion",
+  "item.minecraft.splash_potion.effect.sliding": "Sliding Splash Potion",
+  "item.minecraft.lingering_potion.effect.sliding": "Sliding Lingering Potion",
+  "item.minecraft.potion.effect.water_miner": "Water Miner Potion",
+  "item.minecraft.splash_potion.effect.water_miner": "Water Miner Splash Potion",
+  "item.minecraft.lingering_potion.effect.water_miner": "Water Miner Lingering Potion",
+  "item.minecraft.potion.effect.levitation": "Levitation Potion",
+  "item.minecraft.splash_potion.effect.levitation": "Levitation Splash Potion",
+  "item.minecraft.lingering_potion.effect.levitation": "Levitation Lingering Potion",
+  "item.minecraft.potion.effect.haste": "Haste Potion",
+  "item.minecraft.splash_potion.effect.haste": "Haste Splash Potion",
+  "item.minecraft.lingering_potion.effect.haste": "Haste Lingering Potion",
 
   "item.survival-mod.glow_leaf": "Glow Leaf",
   "item.survival-mod.splendor_berries": "Splendor Berries",
@@ -46,10 +57,11 @@
   "block.survival-mod.chromerite_ore": "Chromerite Ore",
   "block.survival-mod.chromerite_deepslate_ore": "Deepslate Chromerite Ore",
   "block.survival-mod.chromerite_block": "Chromerite Block",
-  "block.survival-mod.raw_chromerite_block": "Raw Chromerite Block",
   "block.survival-mod.chromerite_tiles": "Chromerite Tiles",
 
   "block.survival-mod.arcane_leaves": "Arcane Leaves",
+  "block.survival-mod.arcane_sapling": "Arcane Sapling",
+  "block.survival-mod.potted_arcane_sapling": "Potted Arcane Sapling",
   "block.survival-mod.arcane_log": "Arcane Log",
   "block.survival-mod.arcane_wood": "Arcane Wood",
   "block.survival-mod.stripped_arcane_log": "Stripped Arcane Log",
@@ -83,9 +95,20 @@
 
   "block.survival-mod.warpstone": "Warpstone",
 
+  "block.survival-mod.calibrated_redstone_lamp": "Calibrated Redstone Lamp",
+  "block.survival-mod.redstone_launcher": "Redstone Launcher",
+
+  "block.survival-mod.brewing_cauldron": "Brewing Cauldron",
+
+  "block.survival-mod.copper_connector": "Copper Connector",
+  "block.survival-mod.mana_condenser": "Mana Condenser",
+  "block.survival-mod.mana_turbine": "Mana Turbine",
+
   "creativemodetab.survival-mod.chromerite_items": "Nebulosa Items",
   "creativemodetab.survival-mod.chromerite_foods": "Nebulosa Foods",
   "creativemodetab.survival-mod.chromerite_blocks": "Nebulosa Blocks",
+
+  "entity.minecraft.villager.survival-mod.musician": "Musician",
 
   "effect.survival-mod.bleeding": "Bleeding",
   "effect.survival-mod.bleeding.description": "Causes entities to take damage when moving",
@@ -93,8 +116,6 @@
   "effect.survival-mod.sliding.description": "Causes entities to slide over the ground",
   "effect.survival-mod.water_miner": "Water Miner",
   "effect.survival-mod.water_miner.description": "Players can mine faster underwater",
-
-  "itemTooltip.survival_mod.warp_compass": "Position: %1$s %2$s %3$s %4$s Name: %5$s",
 
   "jukebox_song.survival-mod.distant_light": "Nebular - Distant Light",
   "jukebox_song.survival-mod.wandering_for_days": "Nebular - Wandering for days",

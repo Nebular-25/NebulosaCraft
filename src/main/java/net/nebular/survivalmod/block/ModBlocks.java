@@ -16,64 +16,67 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.block.custom.*;
+import net.nebular.survivalmod.block.custom.BrewingCauldron;
+import net.nebular.survivalmod.block.custom.magic_blocks.CopperConnector;
+import net.nebular.survivalmod.block.custom.magic_blocks.ManaCondensor;
+import net.nebular.survivalmod.block.custom.magic_blocks.ManaTurbine;
+import net.nebular.survivalmod.block.custom.magic_blocks.Warpstone;
 import net.nebular.survivalmod.block.custom.natural_blocks.*;
+import net.nebular.survivalmod.worldgen.tree.ModTreeGrowers;
 
 import java.util.function.Function;
 
 public class ModBlocks {
     public static final Block CHROMERITE_ORE = registerBlock("chromerite_ore",
             Block::new, BlockBehaviour.Properties.of().strength(8f, 4f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE));
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE).mapColor(MapColor.STONE));
     public static final Block CHROMERITE_DEEPSLATE_ORE = registerBlock("chromerite_deepslate_ore",
             Block::new, BlockBehaviour.Properties.of().strength(6f, 10f)
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE).mapColor(MapColor.DEEPSLATE));
     public static final Block CHROMERITE_BLOCK = registerBlock("chromerite_block",
             Block::new, BlockBehaviour.Properties.of().strength(7f, 15f)
-                    .requiresCorrectToolForDrops().sound(SoundType.BONE_BLOCK));
-    public static final Block RAW_CHROMERITE_BLOCK = registerBlock("raw_chromerite_block",
-            Block::new, BlockBehaviour.Properties.of().strength(6f, 10f)
-                    .requiresCorrectToolForDrops().sound(SoundType.BONE_BLOCK));
+                    .requiresCorrectToolForDrops().sound(SoundType.TUFF).mapColor(MapColor.COLOR_LIGHT_BLUE));
     public static final Block CHROMERITE_BRICKS = registerBlock("chromerite_tiles",
             Block::new, BlockBehaviour.Properties.of().strength(7f, 15f)
-                    .requiresCorrectToolForDrops().sound(SoundType.TUFF_BRICKS));
-
-    public static final Block STAR_BERRY_BUSH = registerBlock("star_berry_bush",
-            SweetBerryBushBlock::new, BlockBehaviour.Properties
-                    .of().strength(0f, 0f).sound(SoundType.SWEET_BERRY_BUSH).forceSolidOn().noCollision().pushReaction(PushReaction.DESTROY).noOcclusion());
+                    .requiresCorrectToolForDrops().sound(SoundType.TUFF_BRICKS).mapColor(MapColor.COLOR_LIGHT_BLUE));
 
     public static final Block ARCANE_LEAVES = registerSpecialBlock("arcane_leaves",
-            properties -> new ArcaneLeaves(0.05f,ParticleTypes.GLOW,
-                    properties.sound(SoundType.CHERRY_LEAVES).noOcclusion().randomTicks()));
+            properties -> new ArcaneLeaves(0.05f, ParticleTypes.PALE_OAK_LEAVES,
+                    properties.sound(SoundType.CHERRY_LEAVES).isSuffocating(Blocks::never).isViewBlocking(Blocks::never).strength(0.2F)
+                            .isValidSpawn(Blocks::ocelotOrParrot).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY).randomTicks()));
+    public static final Block ARCANE_SAPLING = registerSpecialBlock("arcane_sapling",
+            properties -> new SaplingBlock(ModTreeGrowers.ARCANE_TREE, properties.mapColor(MapColor.COLOR_LIGHT_GREEN).noCollision().randomTicks().instabreak().sound(SoundType.CHERRY_SAPLING).pushReaction(PushReaction.DESTROY)));
+    public static final Block POTTED_ARCANE_SAPLING = registerBlockWithoutBlockItem("potted_arcane_sapling",
+            properties -> new FlowerPotBlock(ARCANE_SAPLING, properties.noOcclusion().instabreak().pushReaction(PushReaction.DESTROY)));
+
     public static final Block ARCANE_LOG = registerBlock("arcane_log",
-            StrippableLogs::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            RotatedPillarBlock::new, BlockBehaviour.Properties.of().strength(2f).ignitedByLava()
+                    .sound(SoundType.CHERRY_WOOD).instrument(NoteBlockInstrument.BASS));
     public static final Block ARCANE_WOOD = registerBlock("arcane_wood",
-            StrippableWoods::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            RotatedPillarBlock::new, BlockBehaviour.Properties.of().strength(2f).ignitedByLava()
+                    .sound(SoundType.CHERRY_WOOD).instrument(NoteBlockInstrument.BASS));
     public static final Block STRIPPED_ARCANE_LOG = registerBlock("stripped_arcane_log",
-            RotatedPillarBlock::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            RotatedPillarBlock::new, BlockBehaviour.Properties.of().strength(2f).ignitedByLava()
+                    .sound(SoundType.CHERRY_WOOD).instrument(NoteBlockInstrument.BASS));
     public static final Block STRIPPED_ARCANE_WOOD = registerBlock("stripped_arcane_wood",
-            RotatedPillarBlock::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            RotatedPillarBlock::new, BlockBehaviour.Properties.of().strength(2f).ignitedByLava()
+                    .sound(SoundType.CHERRY_WOOD).instrument(NoteBlockInstrument.BASS));
     public static final Block ARCANE_PLANKS = registerBlock("arcane_planks",
-            Block::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            Block::new, BlockBehaviour.Properties.of().strength(2f).ignitedByLava()
+                    .sound(SoundType.CHERRY_WOOD).instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_LIGHT_GREEN));
+
     public static final Block ARCANE_STAIRS = registerSpecialBlock("arcane_stairs",
-            properties -> new  StairBlock(ModBlocks.ARCANE_PLANKS.defaultBlockState(),
-                    properties.strength(2f, 3f).sound(SoundType.CHERRY_WOOD)));
+            properties -> new  StairBlock(ModBlocks.ARCANE_PLANKS.defaultBlockState(), properties.strength(2f).sound(SoundType.CHERRY_WOOD)));
     public static final Block ARCANE_SLAB = registerBlock("arcane_slab",
-            SlabBlock::new, BlockBehaviour.Properties
-                    .of().strength(2f, 3f).sound(SoundType.CHERRY_WOOD));
+            SlabBlock::new, BlockBehaviour.Properties.of().strength(2f).sound(SoundType.CHERRY_WOOD));
     public static final Block ARCANE_BUTTON = registerSpecialBlock("arcane_button",
-            properties -> new ButtonBlock(BlockSetType.CHERRY, 30,
-                    properties.strength(2f)));
+            properties -> new ButtonBlock(BlockSetType.CHERRY, 30, properties.strength(2f)));
     public static final Block ARCANE_PRESSURE_PLATE = registerSpecialBlock("arcane_pressure_plate",
-            properties -> new PressurePlateBlock(BlockSetType.CHERRY,
-                    properties.strength(2f).forceSolidOn().noCollision().pushReaction(PushReaction.DESTROY)));
+            properties -> new PressurePlateBlock(BlockSetType.CHERRY, properties.strength(2f).forceSolidOn().noCollision().pushReaction(PushReaction.DESTROY)));
     public static final Block ARCANE_FENCE = registerSpecialBlock("arcane_fence",
             properties -> new FenceBlock(properties.strength(2f).sound(SoundType.CHERRY_WOOD)));
     public static final Block ARCANE_FENCE_GATE = registerSpecialBlock("arcane_fence_gate",
@@ -88,7 +91,7 @@ public class ModBlocks {
                     .pushReaction(PushReaction.DESTROY)));
 
     public static final Block QUICKSAND = registerBlock("quicksand", Quicksand::new,BlockBehaviour.Properties
-            .of().strength(0.5F).sound(SoundType.SAND).dynamicShape().noOcclusion().isSuffocating(Blocks::always).isViewBlocking(Blocks::never).noCollision());
+            .of().strength(0.5F).sound(SoundType.SAND).dynamicShape().noOcclusion().isSuffocating(Blocks::always).isViewBlocking(Blocks::always).isRedstoneConductor(Blocks::never).noCollision());
     public static final Block WEAK_ICE = registerSpecialBlock("weak_ice",
             properties -> new WeakIce(properties.strength(0.5f).sound(SoundType.GLASS).pushReaction(PushReaction.DESTROY).noOcclusion()));
     public static final Block DRAGON_SAND = registerSpecialBlock("dragon_sand", properties -> new SandBlock(
@@ -122,6 +125,20 @@ public class ModBlocks {
 
     public static final Block WORLD_EATER_EGG = registerSpecialBlock("world_eater_egg",
             properties -> new WorldEaterEgg(properties.strength(3f, 9f).lightLevel(state -> 5).sound(SoundType.SOUL_SOIL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+
+    public static final Block CALIBRATED_REDSTONE_LAMP = registerSpecialBlock("calibrated_redstone_lamp",
+            properties -> new CalibratedRedstoneLamp(properties.strength(0.3F).lightLevel(CalibratedRedstoneLamp::getLuminance).sound(SoundType.GLASS).requiresCorrectToolForDrops()));
+    public static final Block REDSTONE_LAUNCHER = registerSpecialBlock("redstone_launcher",
+            properties -> new RedstoneLauncher(properties.sound(SoundType.STONE).strength(0.3f).requiresCorrectToolForDrops()));
+
+    public static final Block BREWING_CAULDRON = registerSpecialBlock("brewing_cauldron",
+            properties -> new BrewingCauldron(properties.strength(3f).sound(SoundType.IRON).requiresCorrectToolForDrops()));
+    public static final Block COPPER_CONNECTOR = registerSpecialBlock("copper_connector",
+            properties -> new CopperConnector(properties.strength(3f).sound(SoundType.COPPER).requiresCorrectToolForDrops().lightLevel(CopperConnector::getLuminance)));
+    public static final Block MANA_CONDENSER = registerSpecialBlock("mana_condenser",
+            properties -> new ManaCondensor(properties.strength(3f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops()));
+    public static final Block MANA_TURBINE = registerSpecialBlock("mana_turbine",
+            properties -> new ManaTurbine(properties.strength(2f).sound(SoundType.IRON).requiresCorrectToolForDrops()));
 
     public static ResourceKey<Block> getRK(Block block){
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
@@ -157,7 +174,6 @@ public class ModBlocks {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(fabricCreativeModeTabOutput -> {
             fabricCreativeModeTabOutput.accept(CHROMERITE_BLOCK);
-            fabricCreativeModeTabOutput.accept(RAW_CHROMERITE_BLOCK);
             fabricCreativeModeTabOutput.accept(CHROMERITE_BRICKS);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(fabricCreativeModeTabOutput -> {

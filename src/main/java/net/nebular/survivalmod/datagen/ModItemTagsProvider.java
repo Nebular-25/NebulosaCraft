@@ -26,30 +26,23 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_WOOD)))
                 .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD)));
 
-        tag(ItemTags.PLANKS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PLANKS)));
-        tag(ItemTags.WOODEN_STAIRS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_STAIRS)));
-        tag(ItemTags.WOODEN_SLABS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_SLAB)));
-        tag(ItemTags.WOODEN_BUTTONS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_BUTTON)));
-        tag(ItemTags.WOODEN_PRESSURE_PLATES)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PRESSURE_PLATE)));
-        tag(ItemTags.WOODEN_FENCES)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE)));
-        tag(ItemTags.FENCE_GATES)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE_GATE)));
-        tag(ItemTags.WOODEN_DOORS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_DOOR)));
-        tag(ItemTags.WOODEN_TRAPDOORS)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_TRAPDOOR)));
+        tag(ItemTags.PLANKS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PLANKS)));
+        tag(ItemTags.WOODEN_STAIRS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_STAIRS)));
+        tag(ItemTags.WOODEN_SLABS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_SLAB)));
+        tag(ItemTags.WOODEN_BUTTONS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_BUTTON)));
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_PRESSURE_PLATE)));
+        tag(ItemTags.WOODEN_FENCES).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE)));
+        tag(ItemTags.FENCE_GATES).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_FENCE_GATE)));
+        tag(ItemTags.WOODEN_DOORS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_DOOR)));
+        tag(ItemTags.WOODEN_TRAPDOORS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_TRAPDOOR)));
 
         tag(ItemTags.LOGS_THAT_BURN)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LOG)))
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_LOG)))
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_WOOD)))
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.STRIPPED_ARCANE_WOOD)));
+                .addTag(ModTags.Items.ARCANE_PLANK_CRAFTABLE);
+
+        tag(ModTags.Items.ENDER_DRAGON_ARMOR_REPAIR)
+                .add(ModItems.getRK(ModItems.ENDER_DRAGON_SCALE))
+                .add(ModItems.getRK(ModItems.ENDER_DRAGON_TOOTH))
+                .add(ModItems.getRK(ModItems.ENDER_DRAGON_WING));
 
         tag(ModTags.Items.INK_BOTTLES)
                 .add(ModItems.getRK(ModItems.BASIC_INK))
@@ -58,18 +51,24 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.EPIC_INK))
                 .add(ModItems.getRK(ModItems.PERFECT_INK));
 
-        tag(ItemTags.LEAVES)
-                .add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LEAVES)));
+        tag(ItemTags.HEAD_ARMOR).add(ModItems.getRK(ModItems.ENDER_DRAGON_HELMET));
+        tag(ItemTags.CHEST_ARMOR).add(ModItems.getRK(ModItems.ENDER_DRAGON_CHESTPLATE));
+        tag(ItemTags.LEG_ARMOR).add(ModItems.getRK(ModItems.ENDER_DRAGON_LEGGINGS));
+        tag(ItemTags.FOOT_ARMOR).add(ModItems.getRK(ModItems.ENDER_DRAGON_BOOTS));
+
+        tag(ItemTags.LEAVES).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_LEAVES)));
+        tag(ItemTags.SAPLINGS).add(ModItems.getRK(Item.byBlock(ModBlocks.ARCANE_SAPLING)));
 
         tag(ModTags.Items.TOMATOES)
                 .add(ModItems.getRK(ModItems.TOMATO))
                 .add(ModItems.getRK(ModItems.ROTTEN_TOMATO));
 
-        tag(ItemTags.CREEPER_DROP_MUSIC_DISCS)
-                .add(ModItems.getRK(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC));
+        tag(ItemTags.CREEPER_DROP_MUSIC_DISCS).add(ModItems.getRK(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC));
 
-        tag(ItemTags.PIGLIN_LOVED)
-                .add(ModItems.getRK(ModItems.GILDED_MUSIC_DISC));
+        tag(ItemTags.PIGLIN_LOVED).add(ModItems.getRK(ModItems.GILDED_MUSIC_DISC));
+
+        tag(ItemTags.CHICKEN_FOOD).add(ModItems.getRK(ModItems.TOMATO_SEEDS));
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(ModItems.getRK(ModItems.TOMATO_SEEDS));
     }
 }
 

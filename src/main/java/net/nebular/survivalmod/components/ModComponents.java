@@ -1,6 +1,7 @@
 package net.nebular.survivalmod.components;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,9 +20,9 @@ public class ModComponents {
             Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "warpstone_data"),
             DataComponentType.<WarpStoneComponent>builder().persistent(WarpStoneComponent.CODEC).build()
     );
-    public static final DataComponentType<Integer> Souls = Registry.register(
+    public static final DataComponentType<ConnectingComponent> ConnectingData = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
-            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "souls"),
-            DataComponentType.<Integer>builder().persistent(Codec.INT).build()
+            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "connecting_data"),
+            DataComponentType.<ConnectingComponent>builder().persistent(ConnectingComponent.CODEC).build()
     );
 }
