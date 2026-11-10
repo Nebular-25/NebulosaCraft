@@ -1,9 +1,15 @@
-# Survival Mod
+# NebulosaCraft
 
-## Setup
+## A mod that like adds stuff and I use for learning modding
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
 
-## License
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+
+
+
+
+
+
+## note: I hate working block entities
+
+## other note: BUT THEY ARE JUST TOO USEFULL

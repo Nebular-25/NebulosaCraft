@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.block.ModBlocks;
@@ -25,30 +25,33 @@ public class ModPlacedFeature {
 
     public static final ResourceKey<PlacedFeature>  WILD_CROP_PLACED_KEY = registerKey("wild_crop_placed");
     public static final ResourceKey<PlacedFeature>  WEAK_ICE_PLACED_KEY = registerKey("weak_ice_placed");
-
     public static final ResourceKey<PlacedFeature> QUICKSAND_PLACED_KEY = registerKey("quicksand_placed");
 
+    public static final ResourceKey<PlacedFeature> STONE_PLACED_KEY = registerKey("stone_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        var configuredFeatures = context.lookup(Registries.FEATURE);
 
-        register(context, OVERWORLD_CHROMERITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.OVERWORLD_CHROMERITE_ORE_KEY),
+        register(context, OVERWORLD_CHROMERITE_ORE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.OVERWORLD_CHROMERITE_ORE_KEY),
                 OrePlacements.commonOrePlacement(20,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-48), VerticalAnchor.absolute(132))));
 
-        register(context, ARCANE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.ARCANE_TREE_KEY),
+        register(context, ARCANE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.ARCANE_TREE_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.2f, 2),
                         ModBlocks.ARCANE_SAPLING));
-        register(context, MEGA_ARCANE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.MEGA_ARCANE_TREE_KEY),
+        register(context, MEGA_ARCANE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.MEGA_ARCANE_TREE_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(2, 0.1f, 2),
                         ModBlocks.ARCANE_SAPLING));
 
-        register(context, WILD_CROP_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.WILD_CROP_KEY),
+        register(context, WILD_CROP_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.WILD_CROP_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
-        register(context, WEAK_ICE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.WEAK_ICE_KEY),
-                List.of(new PlacementModifier[]{CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()}));
-        register(context, QUICKSAND_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.QUICKSAND_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(25), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, RandomOffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()));
+        register(context, WEAK_ICE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.WEAK_ICE_KEY),
+                List.of(new PlacementModifier[]{CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, OffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()}));
+        register(context, QUICKSAND_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.QUICKSAND_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(25), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, OffsetPlacement.vertical(ConstantInt.of(-1)), BiomeFilter.biome()));
+
+        register(context, STONE_PLACED_KEY, configuredFeatures.getOrThrow(ModFeatures.STONE_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(10), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome()));
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name) {
@@ -56,7 +59,7 @@ public class ModPlacedFeature {
     }
 
     private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
-                                 Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
+                                 Holder<Feature> configuration, List<PlacementModifier> modifiers) {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }
 }

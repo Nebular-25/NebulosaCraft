@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.nebular.survivalmod.SurvivalMod;
 
 public class ModEffects {
-    public static final Holder<MobEffect> BLEEDING = registerMobEffect("bleeding", new BleedingEffect(MobEffectCategory.HARMFUL, 0x9A1616));
+    public static final Holder<MobEffect> CONFUSION = registerMobEffect("confusion", new ConfusionEffect(MobEffectCategory.HARMFUL, 0xB7776B));
     public static final Holder<MobEffect> SLIDING = registerMobEffect("sliding", new SlidingEffect(MobEffectCategory.NEUTRAL, 0x769EB5));
     public static final Holder<MobEffect> WATER_MINER = registerMobEffect("water_miner", new WaterMinerEffect(MobEffectCategory.BENEFICIAL, 0x2F7ADC));
 

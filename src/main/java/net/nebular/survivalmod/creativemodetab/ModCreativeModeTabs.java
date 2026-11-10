@@ -19,6 +19,7 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.CHROMERITE_INGOT);
                         output.accept(ModItems.CHROMERITE_DUST);
+                        output.accept(ModItems.AMETHYST_DUST);
 
                         output.accept(ModItems.ENDER_DRAGON_SCALE);
                         output.accept(ModItems.ENDER_DRAGON_TOOTH);
@@ -35,13 +36,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EPIC_INK);
                         output.accept(ModItems.PERFECT_INK);
 
-                        output.accept(ModItems.CHROMERITE_DUSTED_STICK);
-
                         output.accept(ModItems.WARP_COMPASS);
 
                         output.accept(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC);
                         output.accept(ModItems.SNOW_FIELD_MUSIC_DISC);
                         output.accept(ModItems.LILY_PAD_MUSIC_DISC);
+                        output.accept(ModItems.SKY_MUSIC_DISC);
                         output.accept(ModItems.ANCIENT_MUSIC_DISC);
                         output.accept(ModItems.GILDED_MUSIC_DISC);
                         output.accept(ModItems.WITHERED_MUSIC_DISC);
@@ -51,6 +51,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEGINNING_MUSIC_DISC);
                         output.accept(ModItems.VOID_MUSIC_DISC);
                         output.accept(ModItems.CLAWS_MUSIC_DISC);
+
+                        output.accept(ModItems.LEVABO_SPAWN_EGG);
                     })
 
                     .build());
@@ -110,17 +112,14 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CHISELED_DRAGON_SANDSTONE);
                         output.accept(ModBlocks.VOID_STONE);
 
-                        output.accept(ModBlocks.WORLD_EATER_EGG);
+                        output.accept(ModBlocks.ECHO_PORTAL);
 
-                        output.accept(ModBlocks.COPPER_CONNECTOR);
-                        output.accept(ModBlocks.MANA_CONDENSER);
-                        output.accept(ModBlocks.MANA_TURBINE);
+                        output.accept(ModBlocks.PEDESTAL);
+
                         output.accept(ModBlocks.WARPSTONE);
 
                         output.accept(ModBlocks.CALIBRATED_REDSTONE_LAMP);
                         output.accept(ModBlocks.REDSTONE_LAUNCHER);
-
-                        output.accept(ModBlocks.BREWING_CAULDRON);
                     })
 
                     .build());

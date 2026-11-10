@@ -22,6 +22,8 @@ public class ModTags {
         public static TagKey<Item> INK_BOTTLES = create("scroll_ink");
         public static TagKey<Item> ENDER_DRAGON_ARMOR_REPAIR = create("ender_dragon_armor_repair");
         public static TagKey<Item> TOMATOES = create("tomatoes");
+        public static TagKey<Item> MAGIC_DUST = create("magic_dust");
+
         private static TagKey<Item> create(String name){
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name));
         }

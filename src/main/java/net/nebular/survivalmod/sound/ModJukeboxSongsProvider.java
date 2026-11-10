@@ -36,6 +36,8 @@ public class ModJukeboxSongsProvider {
             Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "void"));
     public static final ResourceKey<JukeboxSong> CLAWS_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
             Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "claws"));
+    public static final ResourceKey<JukeboxSong> SKY_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
+            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "sky"));
 
     public static void bootstrap(BootstrapContext<JukeboxSong> context) {
         register(context, DISTANT_LIGHT_KEY, ModSounds.DISTANT_LIGHT_MUSIC_DISC, 120, 15);
@@ -50,6 +52,7 @@ public class ModJukeboxSongsProvider {
         register(context, BOUND_KEY, ModSounds.BOUND_MUSIC_DISC, 120, 10);
         register(context, VOID_KEY, ModSounds.VOID_MUSIC_DISC, 130, 1);
         register(context, CLAWS_KEY, ModSounds.CLAWS_MUSIC_DISC, 120, 15);
+        register(context, SKY_KEY, ModSounds.SKY_MUSIC_DISC, 139, 15);
     }
 
     private static void register(BootstrapContext<JukeboxSong> context, ResourceKey<JukeboxSong> key,

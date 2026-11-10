@@ -10,11 +10,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.block.ModBlocks;
+import net.nebular.survivalmod.entity.ModEntities;
 import net.nebular.survivalmod.food.ModFoods;
 import net.nebular.survivalmod.item.custom.RottenTomato;
-import net.nebular.survivalmod.item.custom.ChromeriteDustedStick;
 import net.nebular.survivalmod.item.custom.WarpCompass;
 import net.nebular.survivalmod.sound.ModJukeboxSongsProvider;
 
@@ -25,6 +26,7 @@ import static net.minecraft.world.item.Items.GLASS_BOTTLE;
 public class ModItems {
     public static final Item CHROMERITE_INGOT = registerItem("chromerite_ingot", Item::new);
     public static final Item CHROMERITE_DUST = registerItem("chromerite_dust", Item::new);
+    public static final Item AMETHYST_DUST = registerItem("amethyst_dust", properties -> new Item(properties.food(ModFoods.AMETHYST_DUST, ModFoods.AMETHYST_DUST_CONSUMABLE)));
 
     public static final Item ENDER_DRAGON_SCALE = registerItem("ender_dragon_scale", Item::new);
     public static final Item ENDER_DRAGON_TOOTH = registerItem("ender_dragon_tooth", Item::new);
@@ -46,14 +48,12 @@ public class ModItems {
     public static final Item EPIC_INK = registerItem("epic_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).usingConvertsTo(GLASS_BOTTLE).stacksTo(16).rarity(Rarity.EPIC)));
     public static final Item PERFECT_INK = registerItem("perfect_ink", properties -> new Item(properties.food(ModFoods.INK, ModFoods.INK_CONSUMABLE).usingConvertsTo(GLASS_BOTTLE).stacksTo(16).rarity(Rarity.EPIC)));
 
-    public static final Item GLOW_LEAF = registerItem("glow_leaf", properties -> new Item(properties.food(ModFoods.GLOW_LEAF, ModFoods.GLOW_LEAF_CONSUMABLE)));
-    public static final Item SPLENDOR_BERRIES = registerItem("splendor_berries", properties -> new Item(properties.food(ModFoods.SPLENDOR_BERRIES)));
-    public static final Item TOMATO = registerItem("tomato", properties -> new Item(properties.food(ModFoods.TOMATO)));
-    public static final Item ROTTEN_TOMATO = registerItem("rotten_tomato", RottenTomato::new);
-    public static final Item TOMATO_SEEDS = registerItem("tomato_seeds", properties -> new BlockItem(ModBlocks.TOMATO_CROP, properties.useItemDescriptionPrefix()));
+    public static final Item GLOW_LEAF = registerItem("glow_leaf", properties -> new Item(properties.food(ModFoods.GLOW_LEAF, ModFoods.GLOW_LEAF_CONSUMABLE).compostable(ContextIntProviders.COMPOSTABLE_LOW).cookingFuel(ContextIntProviders.COOKING_TIME_ROOTS)));
+    public static final Item SPLENDOR_BERRIES = registerItem("splendor_berries", properties -> new Item(properties.food(ModFoods.SPLENDOR_BERRIES).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item TOMATO = registerItem("tomato", properties -> new Item(properties.food(ModFoods.TOMATO).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item ROTTEN_TOMATO = registerItem("rotten_tomato", properties -> new RottenTomato(properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
+    public static final Item TOMATO_SEEDS = registerItem("tomato_seeds", properties -> new BlockItem(ModBlocks.TOMATO_CROP, properties.useItemDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
     public static final Item TOMATO_SOUP = registerItem("tomato_soup", properties -> new Item(properties.stacksTo(1).usingConvertsTo(Items.BOWL).food(ModFoods.TOMATO_SOUP, ModFoods.TOMATO_SOUP_CONSUMABLE)));
-
-    public static final Item CHROMERITE_DUSTED_STICK = registerItem("chromerite_dusted_stick", properties -> new ChromeriteDustedStick(properties.stacksTo(1).durability(140)));
 
     public static final Item WARP_COMPASS = registerItem("warp_compass", properties -> new WarpCompass(properties.stacksTo(1).useCooldown(5)));
 
@@ -69,15 +69,19 @@ public class ModItems {
     public static final Item BOUND_MUSIC_DISC = registerItem("music_disc_bound", properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongsProvider.BOUND_KEY).stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final Item VOID_MUSIC_DISC = registerItem("music_disc_void", properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongsProvider.VOID_KEY).stacksTo(1).rarity(Rarity.RARE)));
     public static final Item CLAWS_MUSIC_DISC = registerItem("music_disc_claws", properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongsProvider.CLAWS_KEY).stacksTo(1).rarity(Rarity.EPIC)));
+    public static final Item SKY_MUSIC_DISC = registerItem("music_disc_sky", properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongsProvider.SKY_KEY).stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final Item LEVABO_SPAWN_EGG = registerItem("levabo_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.LEVABO)));
 
     public static ResourceKey<Item> getRK(Item item){
         return BuiltInRegistries.ITEM.getResourceKey(item).get();
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
-        return Registry.register(BuiltInRegistries.ITEM,
-                Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name),
-                function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name)))));
+            return Registry.register(BuiltInRegistries.ITEM,
+                    Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name),
+                    function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name)))));
     }
 
     public static void registerModItems() {

@@ -41,6 +41,7 @@ public class ModVillagerTrades {
     public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_OTHERSIDE = createKey("musician/2/disc_otherside");
     public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_WANDERING = createKey("musician/2/disc_wandering");
     public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_LILY_PAD = createKey("musician/2/disc_lily_pad");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_SKY = createKey("musician/2/disc_sky");
 
     public static final ResourceKey<VillagerTrade> MUSICIAN_3_BELL_EMERALD = createKey("musician/3/bell_emerald");
     public static final ResourceKey<VillagerTrade> MUSICIAN_3_SHARD_EMERALD = createKey("musician/3/shard_emerald");
@@ -66,19 +67,19 @@ public class ModVillagerTrades {
     public static final ResourceKey<VillagerTrade> MUSICIAN_5_DISC_CLAWS = createKey("musician/5/disc_claws");
 
     public static void bootstrap(BootstrapContext<VillagerTrade> context) {
-        context.register(FARMER_1_TOMATO_EMERALD, new VillagerTrade(
+        context.register(FARMER_1_TOMATO_EMERALD, VillagerTrade.builder(
                 new TradeCost(ModItems.TOMATO, 20), new ItemStackTemplate(Items.EMERALD),
-                12, 8, 0.05f, Optional.empty(), List.of()));
+                12, 8, 0.05f).build());
 
-        context.register(CLERIC_5_DRAGON_SCALE_EMERALD, new VillagerTrade(
+        context.register(CLERIC_5_DRAGON_SCALE_EMERALD, VillagerTrade.builder(
                 new TradeCost(ModItems.ENDER_DRAGON_SCALE, 1), new ItemStackTemplate(Items.EMERALD, 5),
-                10, 15, 0.2f, Optional.empty(), List.of()));
-        context.register(CLERIC_5_DRAGON_TOOTH_EMERALD, new VillagerTrade(
+                10, 15, 0.2f).build());
+        context.register(CLERIC_5_DRAGON_TOOTH_EMERALD, VillagerTrade.builder(
                 new TradeCost(ModItems.ENDER_DRAGON_TOOTH, 1), new ItemStackTemplate(Items.EMERALD, 8),
-                10, 15, 0.2f, Optional.empty(), List.of()));
-        context.register(CLERIC_5_DRAGON_WING_EMERALD, new VillagerTrade(
+                10, 15, 0.2f).build());
+        context.register(CLERIC_5_DRAGON_WING_EMERALD, VillagerTrade.builder(
                 new TradeCost(ModItems.ENDER_DRAGON_WING, 1), new ItemStackTemplate(Items.EMERALD, 12),
-                10, 20, 0.3f, Optional.empty(), List.of()));
+                10, 20, 0.3f).build());
 
         addMusicianTrades(context);
     }
@@ -88,120 +89,123 @@ public class ModVillagerTrades {
     }
 
     public static void addMusicianTrades(BootstrapContext<VillagerTrade> context){
-        context.register(MUSICIAN_1_NOTE_BLOCK_EMERALD, new VillagerTrade(
+        context.register(MUSICIAN_1_NOTE_BLOCK_EMERALD, VillagerTrade.builder(
                 new TradeCost(Blocks.NOTE_BLOCK, 5), new ItemStackTemplate(Items.EMERALD, 3),
-                12, 8, 0.01f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_13, new VillagerTrade(
+                12, 8, 0.01f).build());
+        context.register(MUSICIAN_1_DISC_13, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_13),
-                2, 8, 0.05f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_CAT, new VillagerTrade(
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_CAT, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_CAT),
-                2, 8, 0.05f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_WARD, new VillagerTrade(
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_WARD, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_WARD),
-                2, 8, 0.05f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_BLOCKS, new VillagerTrade(
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_BLOCKS, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_BLOCKS),
-                2, 8, 0.05f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_MALL, new VillagerTrade(
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_MALL, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_MALL),
-                2, 8, 0.05f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_1_DISC_SNOW_FIELD, new VillagerTrade(
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_SNOW_FIELD, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(ModItems.SNOW_FIELD_MUSIC_DISC),
-                2, 8, 0.05f, Optional.empty(), List.of()));
+                2, 8, 0.05f).build());
 
-        context.register(MUSICIAN_2_JUKEBOX_EMERALD, new VillagerTrade(
+        context.register(MUSICIAN_2_JUKEBOX_EMERALD, VillagerTrade.builder(
                 new TradeCost(Blocks.JUKEBOX, 1), new ItemStackTemplate(Items.EMERALD, 8),
-                12, 16, 0.015f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_11, new VillagerTrade(
+                12, 16, 0.015f).build());
+        context.register(MUSICIAN_2_DISC_11, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_11),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_MELLOHI, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_MELLOHI, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_MELLOHI),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_CHIRP, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_CHIRP, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_CHIRP),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_STALL, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_STALL, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_STAL),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_STRAD, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_STRAD, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_STRAD),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_WAIT, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_WAIT, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_WAIT),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_OTHERSIDE, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_OTHERSIDE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_OTHERSIDE),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_WANDERING, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_WANDERING, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC),
-                2, 16, 0.07f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_2_DISC_LILY_PAD, new VillagerTrade(
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_LILY_PAD, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.LILY_PAD_MUSIC_DISC),
-                2, 16, 0.07f, Optional.empty(), List.of()));
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_SKY, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.SKY_MUSIC_DISC),
+                2, 16, 0.07f).build());
 
-        context.register(MUSICIAN_3_BELL_EMERALD, new VillagerTrade(
+        context.register(MUSICIAN_3_BELL_EMERALD, VillagerTrade.builder(
                 new TradeCost(Items.BELL, 1), new ItemStackTemplate(Items.EMERALD, 10),
-                12, 24, 0.03f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_SHARD_EMERALD, new VillagerTrade(
+                12, 24, 0.03f).build());
+        context.register(MUSICIAN_3_SHARD_EMERALD, VillagerTrade.builder(
                 new TradeCost(Items.DISC_FRAGMENT_5, 1), new ItemStackTemplate(Items.EMERALD, 1),
-                12, 24, 0.02f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_5, new VillagerTrade(
+                12, 24, 0.02f).build());
+        context.register(MUSICIAN_3_DISC_5, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_5),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_CREATOR, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_CREATOR, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_CREATOR),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_CREATOR_MUSICBOX, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_CREATOR_MUSICBOX, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_CREATOR_MUSIC_BOX),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_RELIC, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_RELIC, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_RELIC),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_PRECIPICE, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_PRECIPICE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_PRECIPICE),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_LAVA_CHICKEN, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_LAVA_CHICKEN, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_LAVA_CHICKEN),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_BOUNCE, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_BOUNCE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_BOUNCE),
-                2, 24, 0.09f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_3_DISC_ANCIENT, new VillagerTrade(
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_ANCIENT, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(ModItems.ANCIENT_MUSIC_DISC),
-                2, 24, 0.09f, Optional.empty(), List.of()));
+                2, 24, 0.09f).build());
 
-        context.register(MUSICIAN_4_DISC_PIGSTEP, new VillagerTrade(
+        context.register(MUSICIAN_4_DISC_PIGSTEP, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(Items.MUSIC_DISC_PIGSTEP),
-                2, 32, 0.12f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_4_DISC_TEARS, new VillagerTrade(
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_TEARS, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(Items.MUSIC_DISC_TEARS),
-                2, 32, 0.12f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_4_DISC_GILDED, new VillagerTrade(
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_GILDED, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.GILDED_MUSIC_DISC),
-                2, 32, 0.12f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_4_DISC_WITHERED, new VillagerTrade(
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_WITHERED, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(ModItems.WITHERED_MUSIC_DISC),
-                2, 32, 0.12f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_4_DISC_MELTING, new VillagerTrade(
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_MELTING, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.MELTING_MUSIC_DISC),
-                2, 32, 0.12f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_4_DISC_BOUND, new VillagerTrade(
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_BOUND, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.BOUND_MUSIC_DISC),
-                2, 32, 0.12f, Optional.empty(), List.of()));
+                2, 32, 0.12f).build());
 
-        context.register(MUSICIAN_5_DISC_DISTANT_LIGHT, new VillagerTrade(
+        context.register(MUSICIAN_5_DISC_DISTANT_LIGHT, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.DISTANT_LIGHT_MUSIC_DISC),
-                2, 40, 0.15f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_5_DISC_BEGGING, new VillagerTrade(
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_BEGGING, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.BEGINNING_MUSIC_DISC),
-                2, 40, 0.15f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_5_DISC_VOID, new VillagerTrade(
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_VOID, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.VOID_MUSIC_DISC),
-                2, 40, 0.15f, Optional.empty(), List.of()));
-        context.register(MUSICIAN_5_DISC_CLAWS, new VillagerTrade(
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_CLAWS, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.CLAWS_MUSIC_DISC),
-                2, 40, 0.15f, Optional.empty(), List.of()));
+                2, 40, 0.15f).build());
     }
 }

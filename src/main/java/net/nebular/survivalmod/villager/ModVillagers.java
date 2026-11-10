@@ -16,6 +16,7 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.Blocks;
 import net.nebular.survivalmod.SurvivalMod;
+import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.datagen.villager.ModTradeSets;
 
 public class ModVillagers {

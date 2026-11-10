@@ -32,10 +32,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.CALIBRATED_REDSTONE_LAMP))
                 .add(ModBlocks.getRK(ModBlocks.REDSTONE_LAUNCHER))
 
-                .add(ModBlocks.getRK(ModBlocks.BREWING_CAULDRON))
-                .add(ModBlocks.getRK(ModBlocks.COPPER_CONNECTOR))
-                .add(ModBlocks.getRK(ModBlocks.MANA_CONDENSER))
-                .add(ModBlocks.getRK(ModBlocks.MANA_TURBINE));
+
+                .add(ModBlocks.getRK(ModBlocks.PEDESTAL));
 
         tag(BlockTags.SUPPORTS_CHORUS_PLANT)
                 .add(ModBlocks.getRK(ModBlocks.DRAGON_SANDSTONE))
@@ -58,10 +56,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.DRAGON_SAND));
 
         tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(ModBlocks.getRK(ModBlocks.WARPSTONE))
-                .add(ModBlocks.getRK(ModBlocks.COPPER_CONNECTOR))
-                .add(ModBlocks.getRK(ModBlocks.MANA_CONDENSER))
-                .add(ModBlocks.getRK(ModBlocks.MANA_TURBINE));
+                .add(ModBlocks.getRK(ModBlocks.WARPSTONE));
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.CHROMERITE_ORE)).add(ModBlocks.getRK(ModBlocks.CHROMERITE_DEEPSLATE_ORE))

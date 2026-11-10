@@ -10,10 +10,11 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.nebular.survivalmod.specialTasks.GlobalTasks;
-import net.nebular.survivalmod.block.entity.blockentities.magic.ConnectorBlockEntity;
 import net.nebular.survivalmod.components.ModComponents;
 import net.nebular.survivalmod.components.WarpStoneComponent;
 import net.nebular.survivalmod.item.ModItems;
@@ -23,7 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public class Warpstone extends CopperConnector {
+public class Warpstone extends Block {
     public Warpstone(Properties properties) {
         super(properties);
     }
@@ -64,22 +65,4 @@ public class Warpstone extends CopperConnector {
         }
         return InteractionResult.FAIL;
     }
-
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof ConnectorBlockEntity copperConnector) {
-            if(copperConnector.getMana() == 1500 && random.nextInt(5) == 0) {
-                level.playLocalSound(pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1f, 1f, true);
-            }
-        }
-    }
-
-    @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (level.getBlockEntity(pos) instanceof ConnectorBlockEntity connectorBlock) {
-            connectorBlock.setMaxMana(1500);
-            connectorBlock.setManaTransfer(10);
-        }
-    }
-
 }

@@ -20,9 +20,4 @@ public class ModComponents {
             Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "warpstone_data"),
             DataComponentType.<WarpStoneComponent>builder().persistent(WarpStoneComponent.CODEC).build()
     );
-    public static final DataComponentType<ConnectingComponent> ConnectingData = Registry.register(
-            BuiltInRegistries.DATA_COMPONENT_TYPE,
-            Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "connecting_data"),
-            DataComponentType.<ConnectingComponent>builder().persistent(ConnectingComponent.CODEC).build()
-    );
 }

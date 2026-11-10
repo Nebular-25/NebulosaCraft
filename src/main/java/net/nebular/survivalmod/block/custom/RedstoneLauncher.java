@@ -42,11 +42,6 @@ public class RedstoneLauncher extends DirectionalBlock {
     }
 
     @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return simpleCodec(RedstoneLauncher::new);
-    }
-
-    @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (state.getValue(SIGNAL) > 0) {
             float multiplier = (float) state.getValue(SIGNAL) / 8;

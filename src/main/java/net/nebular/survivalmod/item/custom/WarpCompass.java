@@ -20,7 +20,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.nebular.survivalmod.block.entity.blockentities.magic.ConnectorBlockEntity;
 import net.nebular.survivalmod.datagen.advancements.ModCriterions;
 import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.components.ModComponents;
@@ -67,16 +66,10 @@ public class WarpCompass extends Item {
                         return InteractionResult.PASS;
                     } else {
                         GlobalPos pos = new GlobalPos(level.dimension(), warpPos.get(selectedWarp));
-                            if ((level.getBlockEntity(pos.pos().offset(0, -1, 0)) instanceof ConnectorBlockEntity copperConnector)&&
-                                    level.getBlockState(pos.pos().offset(0, -1, 0)).getBlock().equals(ModBlocks.WARPSTONE)) {
-                                if(copperConnector.getMana() != 1500){
-                                    player.playSound(SoundEvents.ITEM_BREAK.value());
-                                    return InteractionResult.FAIL;
-                                }
+                            if (level.getBlockState(pos.pos().offset(0, -1, 0)).getBlock().equals(ModBlocks.WARPSTONE)) {
                                 if (player instanceof ServerPlayer serverPlayer) {
                                     ModCriterions.USE_WARP_COMPASS.trigger(serverPlayer);
                                 }
-                                copperConnector.setMana(0);
                                 player.setPos(Vec3.atCenterOf(warpPos.get(selectedWarp)));
                                 player.playSound(SoundEvents.PLAYER_TELEPORT);
                             }else{

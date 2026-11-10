@@ -13,8 +13,8 @@ public class ModCriterions {
     }
 
     public static final WarpCriterion USE_WARP_COMPASS = register(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "use_warpcompass").toString(), new WarpCriterion());
-    public static final WorldEaterEggOpenCriterion WORLD_EATER_EGG_OPEN = register(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "world_eater_egg_open").toString(), new WorldEaterEggOpenCriterion());
-    public static final BrewingCauldronCriterion BREWING_CAULDRON_DONE_BREWING = register(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "brewing_cauldron_done_brewing").toString(), new BrewingCauldronCriterion());
+    public static final EchoPortalCriterion ECHO_PORTAL_USE = register(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "echo_portal_use").toString(), new EchoPortalCriterion());
+    public static final PedestalCriterion PEDESTAL_DONE = register(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "pedestal_done").toString(), new PedestalCriterion());
 
     public static void init() {
     }

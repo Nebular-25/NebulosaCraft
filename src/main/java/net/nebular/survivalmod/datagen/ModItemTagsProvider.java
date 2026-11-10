@@ -3,8 +3,10 @@ package net.nebular.survivalmod.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.ItemIds;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.item.ModItems;
 import net.nebular.survivalmod.tags.ModTags;
@@ -38,6 +40,11 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
         tag(ItemTags.LOGS_THAT_BURN)
                 .addTag(ModTags.Items.ARCANE_PLANK_CRAFTABLE);
+
+        tag(ModTags.Items.MAGIC_DUST)
+                .add(ModItems.getRK(ModItems.CHROMERITE_DUST))
+                .add(ItemIds.GLOWSTONE_DUST)
+                .add(ModItems.getRK(ModItems.AMETHYST_DUST));
 
         tag(ModTags.Items.ENDER_DRAGON_ARMOR_REPAIR)
                 .add(ModItems.getRK(ModItems.ENDER_DRAGON_SCALE))

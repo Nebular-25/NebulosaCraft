@@ -2,21 +2,27 @@ package net.nebular.survivalmod.datagen.recipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.nebular.survivalmod.SurvivalMod;
 import net.nebular.survivalmod.block.ModBlocks;
+import net.nebular.survivalmod.effects.potions.ModPotions;
 import net.nebular.survivalmod.item.ModItems;
 import net.nebular.survivalmod.tags.ModTags;
 import org.jetbrains.annotations.NotNull;
@@ -38,8 +44,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected @NotNull RecipeProvider createRecipeProvider(HolderLookup.@NotNull Provider registries, @NotNull RecipeOutput output) {
-        return new RecipeProvider(registries, output) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
                 List<ItemLike> CHROMERITE_SMELTABLES = List.of(
@@ -60,7 +66,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         Items.MUSIC_DISC_MELLOHI,
                         Items.MUSIC_DISC_WARD,
                         Items.MUSIC_DISC_WAIT,
-                        ModItems.BOUND_MUSIC_DISC);
+                        ModItems.BOUND_MUSIC_DISC,
+                        ModItems.SKY_MUSIC_DISC,
+                        ModItems.WANDERING_FOR_DAYS_MUSIC_DISC);
 
                 oreSmelting(CHROMERITE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, ModItems.CHROMERITE_INGOT, 0.25f, 250, "chromerite");
                 oreBlasting(CHROMERITE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, ModItems.CHROMERITE_INGOT, 0.25f, 125, "chromerite");
@@ -126,25 +134,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('A', Items.AMETHYST_SHARD).define('E', Items.ENDER_PEARL).define('G', Items.GOLD_INGOT).define('L', Items.LODESTONE)
                         .unlockedBy(getHasName(Blocks.LODESTONE), has(Blocks.LODESTONE)).group("warpstone").save(output);
 
-                shaped(RecipeCategory.MISC, ModBlocks.COPPER_CONNECTOR)
-                        .pattern("#I#")
-                        .pattern("DCD")
-                        .pattern("#I#")
-                        .define('#', ItemTags.COPPER).define('I', Items.COPPER_INGOT).define('D', ModItems.CHROMERITE_DUST).define('C', ModBlocks.CHROMERITE_BLOCK)
-                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT)).group("connector").save(output);
-                shaped(RecipeCategory.MISC, ModBlocks.MANA_TURBINE)
-                        .pattern("ICI")
-                        .pattern("CBC")
-                        .pattern("ICI")
-                        .define('I', Items.IRON_INGOT).define('C', ModItems.CHROMERITE_DUST).define('B', Items.IRON_BLOCK)
-                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).group("mana_turbine").save(output);
-                shaped(RecipeCategory.MISC, ModBlocks.MANA_CONDENSER)
-                        .pattern("III")
-                        .pattern("WBW")
-                        .pattern("#C#")
-                        .define('I', Items.IRON_BLOCK).define('C', ModItems.CHROMERITE_DUST).define('B', ModBlocks.CHROMERITE_BLOCK).define('#', Items.IRON_INGOT).define('W', ItemTags.PLANKS)
-                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).group("mana_condenser").save(output);
-
                 shaped(RecipeCategory.REDSTONE, ModBlocks.CALIBRATED_REDSTONE_LAMP)
                         .pattern("RIR")
                         .pattern("ILI")
@@ -158,13 +147,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('C', ItemTags.STONE_CRAFTING_MATERIALS).define('R', Items.REDSTONE).define('W', Items.WIND_CHARGE)
                         .unlockedBy(getHasName(Items.WIND_CHARGE), has(Items.WIND_CHARGE)).group("redstone_booster").save(output);
 
-                shaped(RecipeCategory.MISC, ModBlocks.BREWING_CAULDRON)
-                        .pattern("G G")
-                        .pattern("D D")
-                        .pattern("GGG")
-                        .define('G', Items.GOLD_INGOT).define('D', Items.DARK_OAK_PLANKS)
-                        .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT)).group("brewing_cauldron").save(output);
-
+                shaped(RecipeCategory.MISC, ModBlocks.PEDESTAL)
+                        .pattern("CBC")
+                        .pattern(" C ")
+                        .pattern("SCS")
+                        .define('S', Items.COBBLESTONE_SLAB).define('B', ModBlocks.CHROMERITE_BLOCK).define('C', Items.COBBLESTONE)
+                        .unlockedBy(getHasName(Items.COBBLESTONE), has(Items.COBBLESTONE)).group("pedestal").save(output);
 
                 shaped(RecipeCategory.MISC, ModItems.BASIC_INK, 3)
                         .pattern("ICI")
@@ -211,9 +199,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern(" G ")
                         .define('G', Items.GOLD_INGOT).define('A', Items.AMETHYST_SHARD).define('P', Items.ENDER_PEARL)
                         .unlockedBy(getHasName(Items.ENDER_PEARL), has(Items.ENDER_PEARL)).group("warp_compass").save(output);
-                shapeless(RecipeCategory.MISC, ModItems.CHROMERITE_DUSTED_STICK)
-                        .requires(Items.STICK).requires(ModItems.CHROMERITE_DUST)
-                                .unlockedBy(getHasName(ModItems.CHROMERITE_DUST), has(ModItems.CHROMERITE_DUST)).save(output);
 
                 shaped(RecipeCategory.COMBAT, ModItems.ENDER_DRAGON_HELMET)
                         .pattern("SSS")
@@ -256,7 +241,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .pattern("LLL")
                         .define('L', Blocks.LAPIS_BLOCK).define('B', Items.GLASS_BOTTLE)
                         .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Items.LAPIS_LAZULI)).group("experience_bottle").save(output);
-
             }
         };
     }

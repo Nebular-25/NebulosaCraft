@@ -18,13 +18,13 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.nebular.survivalmod.item.ModItems;
@@ -34,14 +34,9 @@ import java.util.Random;
 public class ArcaneLeaves extends UntintedParticleLeavesBlock implements BonemealableBlock, SimpleWaterloggedBlock {
     public static final BooleanProperty HAS_BERRIES = BooleanProperty.create("has_berries");
 
-    public ArcaneLeaves(float leafParticleChance, ParticleOptions leafParticle, Properties properties) {
-        super(leafParticleChance, leafParticle, properties);
+    public ArcaneLeaves(float leafParticleChance, ParticleOptions leafParticle, AmbientLeavesBlockSoundPlayer soundPlayer, Properties properties) {
+        super(leafParticleChance, leafParticle, soundPlayer, properties);
         registerDefaultState(this.defaultBlockState().setValue(HAS_BERRIES, false).setValue(DISTANCE, 7));
-    }
-
-    @Override
-    public MapCodec<UntintedParticleLeavesBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -103,17 +98,17 @@ public class ArcaneLeaves extends UntintedParticleLeavesBlock implements Bonemea
     }
 
     @Override
-    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return !state.getValue(HAS_BERRIES);
     }
 
     @Override
-    public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         this.growBerries(level, pos, state);
     }
 

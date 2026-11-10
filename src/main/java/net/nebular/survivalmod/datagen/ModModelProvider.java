@@ -16,12 +16,12 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.nebular.survivalmod.block.ModBlocks;
 import net.nebular.survivalmod.block.custom.CalibratedRedstoneLamp;
-import net.nebular.survivalmod.block.custom.magic_blocks.CopperConnector;
 import net.nebular.survivalmod.block.custom.natural_blocks.ArcaneLeaves;
 import net.nebular.survivalmod.block.custom.natural_blocks.TomatoCropBlock;
 import net.nebular.survivalmod.item.ModArmorMaterial;
@@ -122,15 +122,9 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     public final void createRedstoneBooster(BlockModelGenerators blockModelGenerators, Block block) {
-        Identifier model = TexturedModel.CUBE_TOP_BOTTOM.create(block, blockModelGenerators.modelOutput);
+        Identifier model = TexturedModel.CUBE_BOTTOM_TOP.create(block, blockModelGenerators.modelOutput);
         blockModelGenerators.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, plainVariant(model)).with(ROTATIONS_COLUMN_WITH_FACING));
-    }
-
-    public final void createConnector(BlockModelGenerators blockModelGenerators, Block block) {
-        MultiVariant on = plainVariant(TexturedModel.CUBE.create(block, blockModelGenerators.modelOutput));
-        MultiVariant off = plainVariant(blockModelGenerators.createSuffixedVariant(block, "_off", ModelTemplates.CUBE_ALL, TextureMapping::cube));
-        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(createBooleanModelDispatch(CopperConnector.POWERED, on, off)));
     }
 
     @Override
@@ -178,35 +172,28 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createTrivialBlock(WARPSTONE, TexturedModel.COLUMN_ALT);
 
-        blockModelGenerators.createNonTemplateModelBlock(WORLD_EATER_EGG);
+        blockModelGenerators.createTrivialCube(ECHO_PORTAL);
 
         createCalibratedRedstoneLamp(blockModelGenerators, CALIBRATED_REDSTONE_LAMP);
         createRedstoneBooster(blockModelGenerators, REDSTONE_LAUNCHER);
 
-        blockModelGenerators.createNonTemplateModelBlock(BREWING_CAULDRON);
-
-        createConnector(blockModelGenerators, COPPER_CONNECTOR);
-        blockModelGenerators.createTrivialBlock(MANA_CONDENSER, TexturedModel.COLUMN_ALT);
-        blockModelGenerators.createTrivialBlock(MANA_TURBINE, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createNonTemplateModelBlock(PEDESTAL);
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(ModItems.CHROMERITE_INGOT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CHROMERITE_DUST, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.AMETHYST_DUST, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_SCALE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_TOOTH, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ENDER_DRAGON_WING, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_HELMET, ModArmorMaterial.ENDER_DRAGON_KEY,
-                ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_CHESTPLATE, ModArmorMaterial.ENDER_DRAGON_KEY,
-                ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_LEGGINGS, ModArmorMaterial.ENDER_DRAGON_KEY,
-                ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ENDER_DRAGON_BOOTS, ModArmorMaterial.ENDER_DRAGON_KEY,
-                ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModelGenerators.generateTrimmableArmorSet(ModItems.ENDER_DRAGON_HELMET,
+                ModItems.ENDER_DRAGON_CHESTPLATE,
+                ModItems.ENDER_DRAGON_LEGGINGS,
+                ModItems.ENDER_DRAGON_BOOTS, false, Map.of());
 
         itemModelGenerators.generateFlatItem(ModItems.BASIC_INK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.UNCOMMEN_INK, ModelTemplates.FLAT_ITEM);
@@ -221,7 +208,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.TOMATO_SOUP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(WILD_CROP.asItem(), ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(ModItems.CHROMERITE_DUSTED_STICK, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(PEDESTAL.asItem(), ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.WARP_COMPASS, ModelTemplates.FLAT_ITEM);
 
@@ -237,5 +224,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.BOUND_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.VOID_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CLAWS_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.SKY_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.LEVABO_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
     }
 }

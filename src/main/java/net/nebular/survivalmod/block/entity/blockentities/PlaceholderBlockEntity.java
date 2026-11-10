@@ -16,7 +16,7 @@ import net.nebular.survivalmod.block.entity.ModBlockEntity;
 
 public class PlaceholderBlockEntity extends BlockEntity {
     public PlaceholderBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntity.BREWING_CAULDRON_ENTITY, pos, state);
+        super(ModBlockEntity.PEDESTAL, pos, state);
     }
     
     private int test_int = 0;

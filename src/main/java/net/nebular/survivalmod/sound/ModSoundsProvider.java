@@ -52,6 +52,9 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         exporter.add(ModSounds.CLAWS_MUSIC_DISC, SoundTypeBuilder.of(ModSounds.CLAWS_MUSIC_DISC.value())
                 .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "claws")).stream(true))
                 .subtitle("sounds.survival-mod.claws"));
+        exporter.add(ModSounds.SKY_MUSIC_DISC, SoundTypeBuilder.of(ModSounds.SKY_MUSIC_DISC.value())
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "sky")).stream(true))
+                .subtitle("sounds.survival-mod.sky"));
     }
 
     @Override

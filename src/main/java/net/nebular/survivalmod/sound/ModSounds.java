@@ -20,6 +20,7 @@ public class ModSounds {
     public static final Holder.Reference<SoundEvent> ANCIENT_MUSIC_DISC = registerJukeboxSong("ancient");
     public static final Holder.Reference<SoundEvent> VOID_MUSIC_DISC = registerJukeboxSong("void");
     public static final Holder.Reference<SoundEvent> CLAWS_MUSIC_DISC = registerJukeboxSong("claws");
+    public static final Holder.Reference<SoundEvent> SKY_MUSIC_DISC = registerJukeboxSong("sky");
 
     private static Holder.Reference<SoundEvent> registerJukeboxSong(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, name);

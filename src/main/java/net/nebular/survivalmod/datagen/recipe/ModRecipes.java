@@ -1,30 +1,31 @@
 package net.nebular.survivalmod.datagen.recipe;
 
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.nebular.survivalmod.SurvivalMod;
-import net.nebular.survivalmod.datagen.recipe.custom.BrewingCauldronRecipe;
+import net.nebular.survivalmod.datagen.recipe.custom.PedestalRecipe;
 
 public class ModRecipes{
-    public static final RecipeSerializer<BrewingCauldronRecipe> BREWING_CAULDRON_SERIALIZER = Registry.register(
-            BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "cauldron_brewing"),
-            new RecipeSerializer<>(BrewingCauldronRecipe.CODEC, BrewingCauldronRecipe.STREAM_CODEC));
+    public static final RecipeSerializer<PedestalRecipe> PEDESTAL_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "pedestal"),
+            new RecipeSerializer<>(PedestalRecipe.CODEC, PedestalRecipe.STREAM_CODEC));
 
-    public static final RecipeType<BrewingCauldronRecipe> BREWING_CAULDRON_TYPE = Registry.register(
-            BuiltInRegistries.RECIPE_TYPE, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "cauldron_brewing"),
-            new RecipeType<BrewingCauldronRecipe>() {
+    public static final RecipeType<PedestalRecipe> PEDESTAL_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE, Identifier.fromNamespaceAndPath(SurvivalMod.MOD_ID, "pedestal"),
+            new RecipeType<PedestalRecipe>() {
                 @Override
                 public String toString() {
-                    return "cauldron_brewing";
+                    return "pedestal";
                 }
             });
 
     public static void registerModRecipes() {
+        RecipeSynchronization.synchronizeRecipeSerializer(PEDESTAL_SERIALIZER);
+
         SurvivalMod.LOGGER.info("Registering ModRecipes for " + SurvivalMod.MOD_ID);
     }
 }

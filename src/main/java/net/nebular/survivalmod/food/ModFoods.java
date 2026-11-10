@@ -14,6 +14,7 @@ public class ModFoods {
     public static final FoodProperties SPLENDOR_BERRIES = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
     public static final FoodProperties TOMATO = new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
     public static final FoodProperties TOMATO_SOUP = new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build();
+    public static final FoodProperties AMETHYST_DUST = new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build();
 
 
     public static final Consumable GLOW_LEAF_CONSUMABLE = Consumables.defaultFood()
@@ -27,11 +28,11 @@ public class ModFoods {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 400,1)))
             .hasConsumeParticles(false)
             .build();
-    public static final Consumable ROTTEN_TOMATO_CONSUMABLE = Consumables.defaultFood()
-            .consumeSeconds(1.6f)
+    public static final Consumable AMETHYST_DUST_CONSUMABLE = Consumables.defaultFood()
+            .consumeSeconds(2f)
             .sound(SoundEvents.GENERIC_EAT)
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 200, 0)))
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 600, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 1200, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 1400, 2)))
             .hasConsumeParticles(true)
             .build();
     public static final Consumable TOMATO_SOUP_CONSUMABLE = Consumables.defaultDrink()

@@ -1,6 +1,7 @@
 {
   "item.survival-mod.chromerite_ingot": "Chromerite Ingot",
   "item.survival-mod.chromerite_dust": "Chromerite Dust",
+  "item.survival-mod.amethyst_dust": "Amethyst Dust",
 
   "item.survival-mod.ender_dragon_scale": "Ender Dragon Scale",
   "item.survival-mod.ender_dragon_tooth": "Ender Dragon Tooth",
@@ -17,7 +18,7 @@
   "item.survival-mod.epic_ink": "Epic Ink",
   "item.survival-mod.perfect_ink": "Perfect Ink",
 
-  "item.survival-mod.chromerite_dusted_stick": "Chromerite Dusted Stick",
+  "item.survival-mod.levabo_spawn_egg": "Levabo Spawn Egg",
 
   "item.survival-mod.warp_compass": "Warp Compass",
 
@@ -33,6 +34,7 @@
   "item.survival-mod.music_disc_bound": "Music Disc",
   "item.survival-mod.music_disc_void": "Music Disc",
   "item.survival-mod.music_disc_claws": "Music Disc",
+  "item.survival-mod.music_disc_sky": "Music Disc",
 
   "item.minecraft.potion.effect.sliding": "Sliding Potion",
   "item.minecraft.splash_potion.effect.sliding": "Sliding Splash Potion",
@@ -91,18 +93,17 @@
   "block.survival-mod.void_stone": "Void Stone",
   "block.survival-mod.wild_crop": "Wild Crop",
 
-  "block.survival-mod.world_eater_egg": "World Eater Egg",
+  "block.survival-mod.echo_portal": "Echo Portal",
 
   "block.survival-mod.warpstone": "Warpstone",
 
   "block.survival-mod.calibrated_redstone_lamp": "Calibrated Redstone Lamp",
   "block.survival-mod.redstone_launcher": "Redstone Launcher",
 
-  "block.survival-mod.brewing_cauldron": "Brewing Cauldron",
+  "block.survival-mod.pedestal": "Pedestal",
+  "block.survival-mod.crusher": "Crusher",
 
-  "block.survival-mod.copper_connector": "Copper Connector",
-  "block.survival-mod.mana_condenser": "Mana Condenser",
-  "block.survival-mod.mana_turbine": "Mana Turbine",
+  "entity.survival-mod.levabo": "Levabo",
 
   "creativemodetab.survival-mod.chromerite_items": "Nebulosa Items",
   "creativemodetab.survival-mod.chromerite_foods": "Nebulosa Foods",
@@ -110,8 +111,8 @@
 
   "entity.minecraft.villager.survival-mod.musician": "Musician",
 
-  "effect.survival-mod.bleeding": "Bleeding",
-  "effect.survival-mod.bleeding.description": "Causes entities to take damage when moving",
+  "effect.survival-mod.confusion": "Confusion",
+  "effect.survival-mod.confusion.description": "Causes entities randomly move around",
   "effect.survival-mod.sliding": "Sliding",
   "effect.survival-mod.sliding.description": "Causes entities to slide over the ground",
   "effect.survival-mod.water_miner": "Water Miner",
@@ -129,6 +130,7 @@
   "jukebox_song.survival-mod.bound": "Nebular - bound",
   "jukebox_song.survival-mod.void": "Nebular - void",
   "jukebox_song.survival-mod.claws": "Nebular - Claws",
+  "jukebox_song.survival-mod.sky": "Nebular - Sky",
 
   "sounds.survival-mod.distant_light": "Distant Light",
   "sounds.survival-mod.wandering_for_days": "Wandering for Days",
@@ -142,6 +144,7 @@
   "sounds.survival-mod.bound": "bound",
   "sounds.survival-mod.void": "void",
   "sounds.survival-mod.claws": "Claws",
+  "sounds.survival-mod.sky": "Sky",
 
   "painting.survival-mod.star.title": "Star",
   "painting.survival-mod.star.author": "Nebular",
