@@ -1,0 +1,193 @@
+package net.nebular.nebulosacraft.datagen.villager;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.TradeCost;
+import net.minecraft.world.item.trading.VillagerTrade;
+import net.minecraft.world.level.block.Blocks;
+import net.nebular.nebulosacraft.NebulosaCraft;
+import net.nebular.nebulosacraft.item.ModItems;
+
+public class ModVillagerTrades {
+    public static final ResourceKey<VillagerTrade> FARMER_1_TOMATO_EMERALD = createKey("farmer/1/tomato_emerald");
+
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_NOTE_BLOCK_EMERALD = createKey("musician/1/note_block_emerald");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_13 = createKey("musician/1/disc_13");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_CAT = createKey("musician/1/disc_cat");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_BLOCKS = createKey("musician/1/disc_blocks");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_WARD = createKey("musician/1/disc_ward");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_MALL = createKey("musician/1/disc_mall");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_1_DISC_SNOW_FIELD = createKey("musician/1/disc_snow_field");
+
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_JUKEBOX_EMERALD = createKey("musician/2/jukebox_emerald");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_CHIRP = createKey("musician/2/disc_chirp");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_MELLOHI = createKey("musician/2/disc_mellohi");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_STALL = createKey("musician/2/disc_stall");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_STRAD = createKey("musician/2/disc_strad");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_11 = createKey("musician/2/disc_11");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_WAIT = createKey("musician/2/disc_wait");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_OTHERSIDE = createKey("musician/2/disc_otherside");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_WANDERING = createKey("musician/2/disc_wandering");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_LILY_PAD = createKey("musician/2/disc_lily_pad");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_2_DISC_SKY = createKey("musician/2/disc_sky");
+
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_BELL_EMERALD = createKey("musician/3/bell_emerald");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_SHARD_EMERALD = createKey("musician/3/shard_emerald");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_CREATOR = createKey("musician/3/disc_creator");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_CREATOR_MUSICBOX = createKey("musician/3/disc_creator_musicbox");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_5 = createKey("musician/3/disc_5");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_RELIC = createKey("musician/3/disc_relic");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_PRECIPICE = createKey("musician/3/disc_precipice");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_LAVA_CHICKEN = createKey("musician/3/disc_lava_chicken");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_BOUNCE = createKey("musician/3/disc_bounce");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_3_DISC_ANCIENT = createKey("musician/3/disc_ancient");
+
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_PIGSTEP = createKey("musician/4/disc_pigstep");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_TEARS = createKey("musician/4/disc_tears");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_GILDED = createKey("musician/4/disc_gilded");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_WITHERED = createKey("musician/4/disc_withered");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_MELTING = createKey("musician/4/disc_melting");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_4_DISC_BOUND = createKey("musician/4/disc_bound");
+
+    public static final ResourceKey<VillagerTrade> MUSICIAN_5_DISC_DISTANT_LIGHT = createKey("musician/5/disc_distant_light");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_5_DISC_BEGGING = createKey("musician/5/disc_begging");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_5_DISC_VOID = createKey("musician/5/disc_void");
+    public static final ResourceKey<VillagerTrade> MUSICIAN_5_DISC_CLAWS = createKey("musician/5/disc_claws");
+
+    public static void bootstrap(BootstrapContext<VillagerTrade> context) {
+        context.register(FARMER_1_TOMATO_EMERALD, VillagerTrade.builder(
+                new TradeCost(ModItems.TOMATO, 20), new ItemStackTemplate(Items.EMERALD),
+                12, 8, 0.05f).build());
+
+        addMusicianTrades(context);
+    }
+
+    private static ResourceKey<VillagerTrade> createKey(String name) {
+        return ResourceKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath(NebulosaCraft.MOD_ID, name));
+    }
+
+    public static void addMusicianTrades(BootstrapContext<VillagerTrade> context){
+        context.register(MUSICIAN_1_NOTE_BLOCK_EMERALD, VillagerTrade.builder(
+                new TradeCost(Blocks.NOTE_BLOCK, 5), new ItemStackTemplate(Items.EMERALD, 3),
+                12, 8, 0.01f).build());
+        context.register(MUSICIAN_1_DISC_13, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_13),
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_CAT, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_CAT),
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_WARD, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_WARD),
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_BLOCKS, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_BLOCKS),
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_MALL, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 3), new ItemStackTemplate(Items.MUSIC_DISC_MALL),
+                2, 8, 0.05f).build());
+        context.register(MUSICIAN_1_DISC_SNOW_FIELD, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(ModItems.SNOW_FIELD_MUSIC_DISC),
+                2, 8, 0.05f).build());
+
+        context.register(MUSICIAN_2_JUKEBOX_EMERALD, VillagerTrade.builder(
+                new TradeCost(Blocks.JUKEBOX, 1), new ItemStackTemplate(Items.EMERALD, 8),
+                12, 16, 0.015f).build());
+        context.register(MUSICIAN_2_DISC_11, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_11),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_MELLOHI, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_MELLOHI),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_CHIRP, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_CHIRP),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_STALL, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_STAL),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_STRAD, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_STRAD),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_WAIT, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 5), new ItemStackTemplate(Items.MUSIC_DISC_WAIT),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_OTHERSIDE, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_OTHERSIDE),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_WANDERING, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.WANDERING_FOR_DAYS_MUSIC_DISC),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_LILY_PAD, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.LILY_PAD_MUSIC_DISC),
+                2, 16, 0.07f).build());
+        context.register(MUSICIAN_2_DISC_SKY, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(ModItems.SKY_MUSIC_DISC),
+                2, 16, 0.07f).build());
+
+        context.register(MUSICIAN_3_BELL_EMERALD, VillagerTrade.builder(
+                new TradeCost(Items.BELL, 1), new ItemStackTemplate(Items.EMERALD, 10),
+                12, 24, 0.03f).build());
+        context.register(MUSICIAN_3_SHARD_EMERALD, VillagerTrade.builder(
+                new TradeCost(Items.DISC_FRAGMENT_5, 1), new ItemStackTemplate(Items.EMERALD, 1),
+                12, 24, 0.02f).build());
+        context.register(MUSICIAN_3_DISC_5, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_5),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_CREATOR, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_CREATOR),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_CREATOR_MUSICBOX, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_CREATOR_MUSIC_BOX),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_RELIC, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_RELIC),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_PRECIPICE, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_PRECIPICE),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_LAVA_CHICKEN, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(Items.MUSIC_DISC_LAVA_CHICKEN),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_BOUNCE, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.MUSIC_DISC_BOUNCE),
+                2, 24, 0.09f).build());
+        context.register(MUSICIAN_3_DISC_ANCIENT, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(ModItems.ANCIENT_MUSIC_DISC),
+                2, 24, 0.09f).build());
+
+        context.register(MUSICIAN_4_DISC_PIGSTEP, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(Items.MUSIC_DISC_PIGSTEP),
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_TEARS, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(Items.MUSIC_DISC_TEARS),
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_GILDED, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.GILDED_MUSIC_DISC),
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_WITHERED, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 11), new ItemStackTemplate(ModItems.WITHERED_MUSIC_DISC),
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_MELTING, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.MELTING_MUSIC_DISC),
+                2, 32, 0.12f).build());
+        context.register(MUSICIAN_4_DISC_BOUND, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.BOUND_MUSIC_DISC),
+                2, 32, 0.12f).build());
+
+        context.register(MUSICIAN_5_DISC_DISTANT_LIGHT, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.DISTANT_LIGHT_MUSIC_DISC),
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_BEGGING, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.BEGINNING_MUSIC_DISC),
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_VOID, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 14), new ItemStackTemplate(ModItems.VOID_MUSIC_DISC),
+                2, 40, 0.15f).build());
+        context.register(MUSICIAN_5_DISC_CLAWS, VillagerTrade.builder(
+                new TradeCost(Items.EMERALD, 17), new ItemStackTemplate(ModItems.CLAWS_MUSIC_DISC),
+                2, 40, 0.15f).build());
+    }
+}

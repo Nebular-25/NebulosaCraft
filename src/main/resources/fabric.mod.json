@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "survival-mod",
+	"id": "nebulosa-craft",
 	"version": "${version}",
 	"name": "NebulosaCraft",
 	"description": "Something something mod stuff",
@@ -12,26 +12,29 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/survival-mod/icon.png",
+	"icon": "assets/nebulosa-craft/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.nebular.survivalmod.SurvivalMod"
+          "net.nebular.nebulosacraft.NebulosaCraft"
 		],
 		"fabric-datagen": [
-			"net.nebular.survivalmod.SurvivalModDataGenerator"
+          "net.nebular.nebulosacraft.NebulosaCraftDataGenerator"
 		],
         "client": [
-          "net.nebular.survivalmod.SurvivalModClient"
+          "net.nebular.nebulosacraft.NebulosaCraftClient"
         ],
         "jei_mod_plugin": [
-          "net.nebular.survivalmod.compat.JEIModPlugin"
+          "net.nebular.nebulosacraft.compat.JEIModPlugin"
+        ],
+        "terrablender": [
+          "net.nebular.nebulosacraft.NebulosaCraft"
         ]
 	},
 	"mixins": [
-		"survival-mod.mixins.json"
+		"nebulosa-craft.mixins.json"
 	],
-  "accessWidener": "survival-mod.classtweaker",
+  "accessWidener": "nebulosa-craft.classtweaker",
   "depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",
